@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IT TechFusion Solutions — Your Trusted Partner in IT Services and Trainings</title>
+  <meta name="description" content="IT TechFusion Solutions delivers modern IT services, custom software, cybersecurity, cloud solutions, and professional trainings." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="logo.jpg">
+
+  <!-- Section divider (subtle hairline) + layout refinements -->
+  <style>
+    /* ---------- Global rhythm & section spacing (professional gaps) ---------- */
+    :root{
+      --logo-size: 48px;
+      --header-height: 96px;
+
+      /* vertical spacing */
+      --section-pad: 64px;      /* top/bottom padding per section */
+      --section-gap-tight: 40px;/* tighter gap between stacked blocks */
+      --hr-gap: 22px;           /* space above hairline HR */
+      --carousel-h: clamp(280px, 58vw, 520px);
+      --carousel-radius: 20px;
+
+      /* accents for achievements */
+      --achieve-blue: #4cc9f0;
+      --achieve-violet: #7b5cff;
+      --achieve-mute: #b7c0d1;
+    }
+
+    .section-divider{
+      border:0;
+      height:1px;
+      margin: var(--hr-gap) 0 0;
+      background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(148,163,184,0.35) 12%, rgba(148,163,184,0.35) 88%, rgba(0,0,0,0) 100%);
+      display:block;           /* ensure it paints */
+      position:relative;
+      z-index:2;               /* sit above overlapping content */
+    }
+    @media (max-width: 640px){
+      :root{ --section-pad: 48px; --hr-gap: 18px; }
+    }
+
+    /* ===================== Header/hero tuning (same as your working layout) ===================== */
+    header{ margin:0 !important; padding:0 !important; }
+    header .container{
+      margin:0 auto;
+      padding-left:0 !important;
+      padding-right:0 !important;
+      padding-top:0 !important;
+      padding-bottom:0 !important;
+      min-height:var(--header-height);
+      display:block;
+    }
+    header nav{
+      /* grid defined in style.css; keep min-height here */
+      padding:0 !important;
+      min-height:var(--header-height);
+    }
+
+    /* Explicit grid placement to keep items in their lanes */
+    header nav > a.brand.logo{ grid-column:1; grid-row:1; }
+    header nav > .nav-wrap{ grid-column:3; grid-row:1; }
+    header nav > #nav-toggle,
+    header nav > .hamburger{ grid-column:3; grid-row:1; }
+
+    /* Brand */
+    header .brand.logo{
+      margin:0 !important;
+      padding:0 !important;
+      align-items:center;
+      overflow:hidden;
+      flex-shrink:1;
+      position:relative; z-index:1;
+    }
+    header .brand.logo img{
+      display:block;
+      margin:0 !important;
+      padding:0 !important;
+      height:var(--logo-size);
+      width:var(--logo-size);
+      object-fit:contain;
+      border-radius:6px;
+      flex:0 0 auto;
+    }
+    header .brand.logo h3{
+      margin:0 !important;
+      padding:0 !important;
+      line-height:1;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      font-size:clamp(1rem, 1.25vw, 1.125rem);
+      font-weight:700;
+    }
+
+    /* Nav typography sizing; container offset for sticky header */
+    header .nav-wrap a{ font-size:clamp(1rem, 1.2vw, 1.15rem); white-space:nowrap; }
+    main{ padding-top:var(--header-height); }
+
+    /* Hero heading */
+    .hero{
+      padding: calc(var(--section-pad) - 8px) 0 var(--section-gap-tight) 0;
+      background:
+        radial-gradient(1200px 500px at 75% -200px, rgba(123,92,255,.16), rgba(123,92,255,0)),
+        radial-gradient(1000px 420px at -200px 10%, rgba(76,201,240,.14), rgba(76,201,240,0));
+      border-radius: 0 0 28px 28px;
+    }
+    .hero h1{
+      font-size:clamp(2.25rem, 6vw, 3.25rem);
+      line-height:1.05;
+      margin-top:0;
+    }
+    .hero .tagline{ margin-top:6px; max-width:62ch; margin-left:auto; margin-right:auto; }
+
+    /* Always center CTA rows in sections */
+    .cta-row{
+      display:flex;
+      align-items:center;
+      justify-content:center; /* <<< force center */
+      gap:14px;
+    }
+
+    /* Section spacing (tighten between sections) */
+    .section{ padding: var(--section-pad) 0; }
+    .section .container > h2{ margin-bottom:18px; }
+    .section .container > .reveal,
+    .section .container > .card,
+    .split{ margin-top:14px; }
+
+    /* ---------- Carousel styles ---------- */
+    .carousel-wrap{
+      padding: 26px 0 var(--section-pad);
+    }
+    .carousel{
+      position:relative;
+      overflow:hidden;
+      border-radius: var(--carousel-radius);
+      height: var(--carousel-h);
+      box-shadow: var(--shadow, 0 10px 30px rgba(0,0,0,.25));
+      background: linear-gradient(135deg, rgba(12,17,28,.9), rgba(12,17,28,.6));
+    }
+    .carousel .track{
+      display:flex;
+      height:100%;
+      transition: transform .6s cubic-bezier(.22,.61,.36,1);
+      will-change: transform;
+      align-items:stretch;              /* keep all slides same height */
+    }
+    .carousel .slide{
+      position:relative;
+      min-width:80%;
+      height:100%;
+      overflow:hidden;
+      margin:0;                         /* reset default figure margins */
+      flex: 0 0 100%;                   /* each slide exactly 100% width */
+    }
+
+    /* ===== FILL SLIDE WITH NO GAPS (cover + centered) ===== */
+    .carousel .slide img{
+      position:absolute; inset:0;       /* center box */
+      width:100%; height:100%;          /* fill slide */
+      object-fit:cover;                 /* cover area without distortion */
+      object-position:center;           /* centered */
+      display:block;
+      background: transparent;
+      image-rendering:auto;
+      filter: contrast(1.02) saturate(1.04);
+      transform:none;
+    }
+
+    .carousel .overlay{
+      position:absolute; inset:0;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,.15) 50%, rgba(0,0,0,.35) 100%);
+      pointer-events:none;
+    }
+
+    /* ---- Readable caption panel over images ---- */
+    .carousel .caption{
+      position:absolute; left:24px; bottom:18px; right:24px;
+      display:flex; align-items:flex-end; justify-content:flex-start; gap:12px;
+      color:#eef4ff;
+      text-shadow: 0 2px 8px rgba(0,0,0,.55);
+      font-weight:600;
+      pointer-events:none;
+    }
+    .caption-box{
+      pointer-events:auto;
+      background: linear-gradient(180deg, rgba(8,12,24,.72), rgba(8,12,24,.60));
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 14px;
+      padding: 12px 16px;
+      max-width: min(78%, 760px);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .caption-box h3{
+      margin:0 0 4px 0;
+      font-size: clamp(1rem, 2.4vw, 1.35rem);
+      line-height:1.1;
+      letter-spacing:.2px;
+    }
+    .caption-box p{
+      margin:0;
+      font-size: clamp(.85rem, 1.8vw, 1rem);
+      line-height:1.35;
+      color:#d9e3f5;
+      opacity:.95;
+    }
+
+    .carousel .dots{
+      position:absolute; left:50%; bottom:12px; transform:translateX(-50%);
+      display:flex; gap:8px;
+    }
+    .carousel .dot{
+      width:9px; height:9px; border-radius:50%;
+      background: rgba(255,255,255,.45);
+      transition:opacity .25s, transform .25s;
+      cursor:pointer;
+    }
+    .carousel .dot.active{ background:#fff; transform:scale(1.15); }
+
+    .carousel .nav-btn{
+      position:absolute; top:50%; transform:translateY(-50%);
+      width:42px; height:42px; border-radius:999px; display:grid; place-items:center;
+      background: rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.25); color:#fff;
+      cursor:pointer; backdrop-filter: blur(3px);
+    }
+    .carousel .nav-btn:hover{ background: rgba(0,0,0,.5); }
+    .carousel .prev{ left:12px; }
+    .carousel .next{ right:12px; }
+
+    /* Services/Trainings lists breathing room */
+    .services .services-scroller{ margin-top:12px; }
+    .trainings .split{ margin-top:12px; }
+    #services .services-scroller,
+    #services .scroller-track,
+    #services .cta-row{ position:relative; z-index:1; } /* keep below HR */
+
+    /* Mobile tweaks */
+    @media (max-width: 480px){
+      :root{ --header-height: 88px; }
+      header .container, header nav{ min-height:var(--header-height); }
+      main{ padding-top:var(--header-height); }
+      .hero h1{ font-size:clamp(2rem, 9vw, 2.5rem); }
+      .carousel .caption{ left:14px; right:14px; bottom:14px; }
+      .caption-box{ padding:10px 12px; max-width: 90%; }
+      .caption-box h3{ font-size: clamp(1rem, 4.5vw, 1.15rem); }
+      .caption-box p{ font-size: clamp(.9rem, 3.8vw, .98rem); }
+    }
+
+    /* ===================== Attractive / tighter layout enhancements (kept additive) ===================== */
+    :root{
+      --section-pad: 48px;           /* was 64px */
+      --section-gap-tight: 28px;     /* was 40px */
+      --hr-gap: 16px;                /* was 22px */
+    }
+    @media (max-width: 640px){
+      :root{ --section-pad: 40px; --section-gap-tight: 22px; --hr-gap: 12px; }
+    }
+
+    .hero{
+      position: relative;
+      isolation: isolate;
+      overflow: clip;
+      box-shadow: 0 16px 36px rgba(0,0,0,.28);
+    }
+    .hero::before,
+    .hero::after{
+      content:"";
+      position:absolute; inset:auto -20% -40% -20%;
+      height: 280px;
+      background:
+        radial-gradient(600px 260px at 20% 20%, rgba(123,92,255,.22), transparent 60%),
+        radial-gradient(600px 260px at 80% 40%, rgba(76,201,240,.22), transparent 60%);
+      filter: blur(24px);
+      opacity:.6;
+      z-index:-1;
+      animation: heroFloat 10s ease-in-out infinite;
+    }
+    .hero::after{ inset:-40% -20% auto -20%; animation-direction: reverse; opacity:.45; }
+    @keyframes heroFloat{
+      0%{ transform: translateY(0) }
+      50%{ transform: translateY(10px) }
+      100%{ transform: translateY(0) }
+    }
+
+    .hero h1{
+      position: relative;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      animation: heroIn .75s ease both;
+    }
+    .hero h1::after{
+      content:"";
+      position:absolute; left:50%; bottom:-10px; transform: translateX(-50%);
+      width: 120px; height:3px; border-radius: 3px;
+      background: linear-gradient(90deg, #4cc9f0, #7b5cff);
+      box-shadow: 0 0 18px rgba(123,92,255,.45);
+    }
+    @keyframes heroIn{ from{opacity:0; transform: translateY(10px)} to{opacity:1; transform:none} }
+
+    .section h2 .accent{
+      position: relative; padding-bottom: 6px;
+    }
+    .section h2 .accent::after{
+      content:""; position:absolute; left:0; bottom:0; height:3px; width:64px; border-radius:3px;
+      background: linear-gradient(90deg, #a6e1ff, #cdb8ff);
+      animation: sweep 3s linear infinite;
+      background-size: 200% 100%;
+    }
+    @keyframes sweep{ 0%{background-position:0% 0} 100%{background-position:200% 0} }
+
+    .services .service-card .card{
+      transform: translateZ(0);
+      transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
+    }
+    .services .service-card:hover .card{
+      transform: translateY(-6px) perspective(1000px) rotateX(2deg) rotateY(-2deg);
+      box-shadow: 0 22px 56px rgba(123,92,255,.28);
+    }
+
+    #achievements .pro-card{
+      position: relative;
+    }
+    #achievements .pro-card::before{
+      content:"";
+      position:absolute; inset:-1px; border-radius: 22px;
+      padding:1px;
+      background: linear-gradient(135deg, rgba(76,201,240,.35), rgba(123,92,255,.35));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      pointer-events:none;
+    }
+
+    .sticky-cta{
+      position: fixed; right: 14px; bottom: 16px; z-index: 60;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 14px; border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow: 0 14px 28px rgba(0,0,0,.28);
+      backdrop-filter: blur(8px);
+      font-weight: 700;
+    }
+    .sticky-cta span{ font-size: 14.5px; letter-spacing:.2px; }
+    .sticky-cta .pulse{
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #4cc9f0; box-shadow: 0 0 0 0 rgba(76,201,240,.6);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse{
+      0%{ box-shadow: 0 0 0 0 rgba(76,201,240,.55) }
+      70%{ box-shadow: 0 0 0 12px rgba(76,201,240,0) }
+      100%{ box-shadow: 0 0 0 0 rgba(76,201,240,0) }
+    }
+
+    .scroll-progress{
+      position: fixed; left:0; top:0; height:3px; width:0%;
+      background: linear-gradient(90deg, #4cc9f0, #7b5cff);
+      box-shadow: 0 0 10px rgba(123,92,255,.5);
+      z-index: 80;
+      transition: width .1s linear;
+    }
+
+    .section .container > .card,
+    .section .container > .split,
+    .section .container > .reveal{ margin-top: 10px; }
+
+    .carousel-wrap{ padding: 18px 0 calc(var(--section-pad) - 8px); }
+
+    /* ===================== NEW: Workshops & Webinars (premium section) ===================== */
+    .workshops .intro{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:24px;
+    }
+    @media (max-width: 900px){
+      .workshops .intro{ grid-template-columns: 1fr; }
+    }
+    .workshops .blurb.card{
+      padding:18px 18px;
+      border-radius: var(--radius, 18px);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04));
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: var(--shadow, 0 10px 30px rgba(0,0,0,.25));
+    }
+    .workshops .bullets{
+      display:grid; gap:10px; margin-top:8px;
+      padding-left: 18px;
+    }
+    .workshops .bullets li{ margin:0; }
+    .workshops .deck{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap:18px;
+      margin-top: 16px;
+    }
+    .event-card{
+      position:relative;
+      border-radius: 18px;
+      padding:16px;
+      background: linear-gradient(180deg, rgba(8,12,24,.75), rgba(8,12,24,.6));
+      border: 1px sol
+      id rgba(255,255,255,.14);
+      box-shadow: 0 16px 36px rgba(0,0,0,.28);
+      transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s;
+    }
+    .event-card:hover{
+      transform: translateY(-4px);
+      box-shadow: 0 22px 50px rgba(123,92,255,.28);
+    }
+    .event-card h3{
+      margin:0 0 8px 0;
+      font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    }
+    .event-meta{
+      display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;
+    }
+    .badge{
+      display:inline-flex; align-items:center; gap:6px;
+      padding:6px 10px; border-radius:999px;
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.05));
+      border:1px solid rgba(255,255,255,.14);
+      font-size:.85rem; white-space:nowrap;
+    }
+    .event-desc{ margin:0 0 10px 0; color: var(--muted, #b7c0d1); }
+    .event-foot{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .event-foot .time{
+      font-weight:700; letter-spacing:.3px;
+    }
+    .thumb{
+      height:120px; border-radius:14px; overflow:hidden;
+      background:
+        radial-gradient(800px 240px at 10% -20%, rgba(76,201,240,.28), transparent 60%),
+        radial-gradient(800px 240px at 90% 120%, rgba(123,92,255,.28), transparent 60%),
+        linear-gradient(135deg, rgba(20,28,46,.95), rgba(20,28,46,.7));
+      border:1px solid rgba(255,255,255,.12);
+      display:grid; place-items:center; text-align:center; padding:10px;
+    }
+    .thumb .play{
+      width:42px; height:42px; border-radius:999px; display:grid; place-items:center;
+      background: rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.25); color:#fff;
+      box-shadow: 0 8px 20px rgba(0,0,0,.25);
+    }
+
+    /* ===================== NEW: Trainings Video Cards ===================== */
+    .training-videos{
+      margin-top:16px;
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap:16px;
+    }
+    .vcard{
+      position:relative;
+      border-radius: 16px;
+      overflow:hidden;
+      background: linear-gradient(180deg, rgba(8,12,24,.8), rgba(8,12,24,.6));
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow: 0 16px 36px rgba(0,0,0,.28);
+      isolation:isolate;
+      transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s;
+    }
+    .vcard:hover{ transform: translateY(-4px); box-shadow: 0 22px 50px rgba(123,92,255,.28); }
+    .vthumb{
+      position:relative; aspect-ratio: 16 / 9; background:#0c111c;
+      display:block; width:100%;
+    }
+    .vthumb img{
+      position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center;
+      filter: contrast(1.02) saturate(1.03);
+    }
+    .vlabel{
+      padding:12px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    .vlabel h3{ margin:0; font-size:1rem; }
+    .play-btn{
+      position:absolute; inset:0; display:grid; place-items:center; cursor:pointer;
+      background: linear-gradient(180deg, rgba(0,0,0,.20), rgba(0,0,0,.35));
+      transition: background .25s ease;
+    }
+    .play-btn:hover{ background: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.45)); }
+    .play-btn .btn-ico{
+      width:56px; height:56px; border-radius:999px; display:grid; place-items:center; color:#fff;
+      background: rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.25);
+      box-shadow: 0 12px 28px rgba(0,0,0,.35);
+      font-size:30px; line-height:0;
+    }
+    .vmeta{ font-size:.85rem; color: var(--achieve-mute); }
+
+    /* ===================== NEW: Video Modal ===================== */
+    .video-modal{
+      position: fixed; inset:0; display:none; place-items:center; z-index: 100;
+      background: rgba(0,0,0,.6); backdrop-filter: blur(4px);
+      padding: 24px;
+    }
+    .video-modal.open{ display:grid; }
+    .video-shell{
+      width:min(100%, 980px);
+      border-radius: 16px; overflow:hidden;
+      background: #0c111c;
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow: 0 24px 80px rgba(0,0,0,.5);
+    }
+    .video-head{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:10px 12px; background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+    .video-head h4{ margin:0; font-size:1rem; }
+    .video-close{
+      appearance:none; border:1px solid rgba(255,255,255,.2); background:rgba(0,0,0,.35);
+      color:#fff; border-radius:999px; width:36px; height:36px; display:grid; place-items:center; cursor:pointer;
+    }
+    .video-body{ background:#000; }
+    .video-body video{ display:block; width:100%; height:auto; outline:none; }
+
+    /* ===================== NEW: Tighten top spacing above section headings ===================== */
+    :root{
+      --section-top-tight: 24px;       /* desktop/top padding */
+      --section-bottom-pad: 44px;      /* desktop/bottom padding */
+      --hr-gap: 12px;                  /* reduce gap above hairline */
+    }
+    @media (max-width: 640px){
+      :root{
+        --section-top-tight: 18px;     /* mobile top padding */
+        --section-bottom-pad: 36px;    /* mobile bottom padding */
+        --hr-gap: 10px;                /* slightly tighter on mobile */
+      }
+    }
+    /* Override section padding to reduce the gap above headings */
+    .section{
+      padding: var(--section-top-tight) 0 var(--section-bottom-pad) 0;
+    }
+    /* Ensure headings sit closer without extra top margin */
+    .section .container > h2{
+      margin-top: 0;
+      margin-bottom: 14px; /* was 18px; slightly tighter */
+    }
+    #trainings .training-videos{ margin-top:12px; }
+
+    /* ===================== NEW: Achievements - Photo Gallery (PRO) ===================== */
+    .achievements{
+      position: relative;
+      isolation:isolate;
+    }
+    .achievements::before{
+      content:"";
+      position:absolute; inset:-6% -8% -2% -8%;
+      background:
+        radial-gradient(900px 380px at 15% 0%, rgba(76,201,240,.10), transparent 60%),
+        radial-gradient(900px 380px at 85% 100%, rgba(123,92,255,.10), transparent 60%);
+      filter: blur(10px);
+      z-index:-1;
+    }
+    .achievements .sublead{
+      color: var(--achieve-mute);
+      margin: 4px 0 0 0;
+      max-width: 62ch;
+    }
+
+    .ametrics{
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap:14px;
+      margin-top:12px;
+    }
+    @media (max-width:900px){ .ametrics{ grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    .ametric{
+      position:relative;
+      border-radius:16px;
+      padding:14px 16px;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04));
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      display:flex; align-items:center; gap:12px;
+    }
+    .ametric .ico{
+      width:38px; height:38px; border-radius:12px; display:grid; place-items:center;
+      background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.55));
+      border:1px solid rgba(255,255,255,.2);
+    }
+    .ametric .val{ font-size:1.15rem; font-weight:800; line-height:1; }
+    .ametric .lab{ font-size:.85rem; color: var(--achieve-mute); }
+
+    .achievements .agrid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:16px;
+      margin-top:14px;
+    }
+    .achievements .acard{ grid-column: span 4; }
+    .achievements .acard.wide{ grid-column: span 6; }
+    .achievements .acard.tall .aimg{ aspect-ratio: 3 / 4; }
+    @media (max-width: 1100px){
+      .achievements .acard{ grid-column: span 6; }
+      .achievements .acard.wide{ grid-column: span 12; }
+    }
+    @media (max-width: 640px){
+      .achievements .acard,
+      .achievements .acard.wide{ grid-column: span 12; }
+    }
+    .acard{
+      position:relative; border-radius:18px; overflow:hidden; isolation:isolate;
+      background: linear-gradient(180deg, rgba(8,12,24,.9), rgba(8,12,24,.6));
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow: 0 16px 40px rgba(0,0,0,.35);
+      transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .35s ease, filter .35s ease;
+      transform: translateZ(0);
+    }
+    .acard:hover{
+      transform: translateY(-6px);
+      box-shadow: 0 26px 66px rgba(123,92,255,.32);
+      border-color: rgba(255,255,255,.18);
+      filter: saturate(1.05);
+    }
+    .acard::before{
+      content:"";
+      position:absolute; inset:-1px; border-radius:20px; padding:1px;
+      background: linear-gradient(135deg, rgba(76,201,240,.35), rgba(123,92,255,.35));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      pointer-events:none;
+    }
+    .aimg{
+      position:relative; display:block; width:100%;
+      aspect-ratio: 16 / 9; background:#0c111c; overflow:hidden;
+    }
+    .aimg img{
+      position:absolute; inset:0; width:100%; height:100%;
+      object-fit:cover; object-position:center;
+      filter: contrast(1.06) saturate(1.08);
+      transform: scale(1.04);
+      transition: transform .6s ease;
+      will-change: transform;
+    }
+    .acard:hover .aimg img{ transform: scale(1.1); }
+    .aglass{
+      position:absolute; inset:0;
+      background:
+        radial-gradient(120% 80% at 20% 0%, rgba(76,201,240,.18), rgba(0,0,0,0) 40%),
+        radial-gradient(120% 80% at 100% 100%, rgba(123,92,255,.20), rgba(0,0,0,0) 40%),
+        linear-gradient(180deg, rgba(0,0,0,.15), rgba(0,0,0,.35));
+      pointer-events:none;
+    }
+    .ribbon{
+      position:absolute; top:12px; left:12px;
+      padding:6px 10px; border-radius:999px;
+      background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.55));
+      border:1px solid rgba(255,255,255,.25); color:#fff; font-weight:700; font-size:.82rem;
+      box-shadow: 0 10px 28px rgba(0,0,0,.35);
+      backdrop-filter: blur(4px);
+    }
+    .chips{
+      position:absolute; left:12px; bottom:12px; display:flex; gap:8px; flex-wrap:wrap;
+    }
+    .chip{
+      display:inline-flex; align-items:center; gap:6px;
+      padding:6px 10px; border-radius:999px;
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+      border:1px solid rgba(255,255,255,.20); color:#fff; font-weight:600; font-size:.82rem;
+      box-shadow: 0 8px 22px rgba(0,0,0,.30);
+      backdrop-filter: blur(4px);
+    }
+    .zoom-btn{
+      position:absolute; right:12px; bottom:12px;
+      width:38px; height:38px; border-radius:999px; display:grid; place-items:center; cursor:pointer;
+      background: rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.25); color:#fff;
+      box-shadow: 0 10px 28px rgba(0,0,0,.35);
+    }
+    .alabel{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:10px;
+      padding:12px 14px;
+    }
+    .alabel h3{ margin:0; font-size:1.06rem; letter-spacing:.2px; }
+    .atag{ font-size:.86rem; color: var(--achieve-mute); }
+
+    .acard{ opacity:0; transform: translateY(10px); }
+    .acard.is-in{ opacity:1; transform: translateY(0); transition: opacity .5s ease, transform .5s ease; }
+
+    .image-modal{
+      position: fixed; inset:0; display:none; place-items:center; z-index: 101;
+      background: rgba(0,0,0,.72); backdrop-filter: blur(4px);
+      padding: 24px;
+    }
+    .image-modal.open{ display:grid; }
+    .image-shell{
+      width:min(100%, 1100px);
+      border-radius: 16px; overflow:hidden;
+      background: #0c111c;
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow: 0 24px 80px rgba(0,0,0,.55);
+    }
+    .image-head{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:10px 12px; background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+    .image-head h4{ margin:0; font-size:1rem; }
+    .image-close{
+      appearance:none; border:1px solid rgba(255,255,255,.2); background:rgba(0,0,0,.35);
+      color:#fff; border-radius:999px; width:36px; height:36px; display:grid; place-items:center; cursor:pointer;
+    }
+    .image-body{ background:#000; max-height:80vh; display:grid; place-items:center; }
+    .image-body img{ width:100%; height:auto; display:block; }
+  </style>
+</head>
+<body>
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ================= Header / Navigation ================= -->
+  <header class="reveal">
+    <div class="container">
+      <nav>
+        <a href="index.html" class="brand logo" aria-label="IT TechFusion Solutions Home">
+          <img src="logo.jpg" alt="IT TechFusion Solutions logo" />
+          <h3>IT TechFusion Solutions</h3>
+        </a>
+
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
+        <label for="nav-toggle" class="hamburger" aria-hidden="true">
+          <span class="line"></span>
+        </label>
+
+        <div class="nav-wrap" role="navigation" aria-label="Primary">
+          <ul>
+            <li class="nav-item"><label for="nav-toggle"><a class="active" href="#home">Home</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="it services.html">Services</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="training.html">Trainings</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="career.html">Career</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="about us.html">About Us</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="contact.html">Contact Us</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="meetteam.html">Meet the Team</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="privacy.html">Privacy policy</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="terms.html">Terms and condition</a></label></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= Hero ================= -->
+  <main id="home" class="container section">
+    <section class="hero">
+      <div class="reveal">
+        <h1>IT TECHFUSION SOLUTIONS</h1>
+        <div class="eyebrow">Your Trusted Partner in IT Services and Trainings</div>
+        <div class="cta-row hero-buttons" style="margin-top:14px;">
+          <a class="btn" href="it services.html" aria-label="Open Services">Services</a>
+          <a class="btn secondary" href="training.html" aria-label="Open Trainings">Trainings</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= Carousel ======= -->
+    <section class="carousel-wrap">
+      <div class="container">
+        <div class="carousel" id="heroCarousel" aria-roledescription="carousel">
+          <div class="track">
+            <figure class="slide">
+              <img src="assets/hero/slide1.jpg" alt="Hands-on Web Development Bootcamp workshop by IT TechFusion" />
+              <div class="overlay"></div>
+              <figcaption class="caption">
+                <div class="caption-box">
+                  <h3>Modern Web Development</h3>
+                  <p>React • APIs • Responsive UI — build production-ready apps.</p>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="slide">
+              <img src="assets/hero/slide2.jpg" alt="AI & Machine Learning" />
+              <div class="overlay"></div>
+              <figcaption class="caption">
+                <div class="caption-box">
+                  <h3>AI & Machine Learning</h3>
+                  <p>From model fundamentals to real-world predictions & MLOps.</p>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="slide">
+              <img src="assets/hero/slide3.jpg" alt="Cybersecurity posture assessment training session" />
+              <div class="overlay"></div>
+              <figcaption class="caption">
+                <div class="caption-box">
+                  <h3>Cybersecurity</h3>
+                  <p>Defense-in-depth, hardening, audits & hands-on incident response.</p>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="slide">
+              <img src="assets/hero/slide4.jpg" alt="Software Development" />
+              <div class="overlay"></div>
+              <figcaption class="caption">
+                <div class="caption-box">
+                  <h3>Software Development</h3>
+                  <p>Clean architectures, testing, CI/CD pipelines, scalable backends.</p>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="slide">
+              <img src="assets/hero/slide5.jpg" alt="Digital Marketing" />
+              <div class="overlay"></div>
+              <figcaption class="caption">
+                <div class="caption-box">
+                  <h3>Digital Marketing</h3>
+                  <p>SEO, PPC & analytics — campaigns that convert and scale.</p>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="slide">
+              <img src="assets/hero/slide6.jpg" alt="Graphic Designing" />
+              <div class="overlay"></div>
+              <figcaption class="caption">
+                <div class="caption-box">
+                  <h3>Graphic Designing</h3>
+                  <p>Visual systems, brand identity, and pixel-perfect deliverables.</p>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="slide">
+              <img src="assets/hero/slide7.jpg" alt="Networking & CCNA" />
+              <div class="overlay"></div>
+              <figcaption class="caption">
+                <div class="caption-box">
+                  <h3>Networking & CCNA</h3>
+                  <p>Routing, switching, subnetting, security — exam-ready skills.</p>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+
+          <button class="nav-btn prev" aria-label="Previous slide" data-dir="-1">‹</button>
+          <button class="nav-btn next" aria-label="Next slide" data-dir="1">›</button>
+          <div class="dots" aria-label="Slide navigation"></div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+  </main>
+
+  <!-- ================= Services Scroller ================= -->
+  <section id="services" class="section services">
+    <div class="container">
+      <h2><span class="accent">Our Services</span></h2>
+
+      <div class="services-scroller reveal" aria-label="Scrolling services">
+        <div class="scroller-track">
+          <a class="service-card" href="it services.html#web-development" target="_blank" rel="noopener">
+            <article class="card pro-card">
+              <h3>Web Development</h3>
+              <div class="service-meta">Responsive sites & web apps</div>
+            </article>
+          </a>
+          <a class="service-card" href="it services.html#digital-marketing" target="_blank" rel="noopener">
+            <article class="card pro-card">
+              <h3>Digital Marketing</h3>
+              <div class="service-meta">SEO, PPC & growth</div>
+            </article>
+          </a>
+          <a class="service-card" href="it services.html#cloud-solutions" target="_blank" rel="noopener">
+            <article class="card pro-card">
+              <h3>Cloud Solutions</h3>
+              <div class="service-meta">Migration & optimization</div>
+            </article>
+          </a>
+          <a class="service-card" href="it services.html#cybersecurity" target="_blank" rel="noopener">
+            <article class="card pro-card">
+              <h3>Cybersecurity</h3>
+              <div class="service-meta">Assessments & hardening</div>
+            </article>
+          </a>
+          <a class="service-card" href="it services.html#software-development" target="_blank" rel="noopener">
+            <article class="card pro-card">
+              <h3>Software Development</h3>
+              <div class="service-meta">Custom products & APIs</div>
+            </article>
+          </a>
+
+          <!-- Track 2 duplicate -->
+          <a class="service-card" href="it services.html#web-development" target="_blank" rel="noopener">
+            <article class="card pro-card">
+              <h3>Web Development</h3>
+              <div class="service-meta">Responsive sites & web apps</div>
+            </article>
+          </a>
+          <a class="service-card" href="it services.html#digital-marketing" target="_blank" rel="noopener">
+            <article class="card pro-card">
+              <h3>Digital Marketing</h3>
+              <div class="service-meta">SEO, PPC & growth</div>
+            </article>
+          </a>
+          <a class="service-card" href="it services.html#cloud-solutions" target="_blank" rel="noopener">
+            <article class="card pro-card">
+              <h3>Cloud Solutions</h3>
+              <div class="service-meta">Migration & optimization</div>
+            </article>
+          </a>
+          <a class="service-card" href="it services.html#cybersecurity" target="_blank" rel="noopener">
+            <article class="card pro-card">
+              <h3>Cybersecurity</h3>
+              <div class="service-meta">Assessments & hardening</div>
+            </article>
+          </a>
+          <a class="service-card" href="it services.html#software-development" target="_blank" rel="noopener">
+            <article class="card pro-card">
+              <h3>Software Development</h3>
+              <div class="service-meta">Custom products & APIs</div>
+            </article>
+          </a>
+        </div>
+      </div>
+
+      <div class="cta-row" style="margin-top:16px;">
+        <a class="btn" href="it services.html">Services</a>
+      </div>
+
+      <hr class="section-divider">
+    </div>
+  </section>
+
+  <!-- ================= Trainings ================= -->
+  <section id="trainings" class="section trainings">
+    <div class="container">
+      <h2><span class="accent">Our Trainings</span></h2>
+      
+      <div class="training-videos" aria-label="Training highlight videos">
+        <article class="vcard">
+          <div class="vthumb">
+            <img src="assets/training/webdev.jpg" loading="lazy" alt="Web Development training teaser" onerror="this.style.display='none'">
+            <button class="play-btn" data-video="assets/training/webdev.mp4" data-title="Web Development Bootcamp" aria-label="Play Web Development video">
+              <span class="btn-ico">▶</span>
+            </button>
+          </div>
+          <div class="vlabel">
+            <h3>Web Development</h3>
+            <span class="vmeta">React • APIs • UI</span>
+          </div>
+        </article>
+
+        <article class="vcard">
+          <div class="vthumb">
+            <img src="assets/training/ai-ml.jpg" loading="lazy" alt="AI & Machine Learning training teaser" onerror="this.style.display='none'">
+            <button class="play-btn" data-video="assets/training/ai-ml.mp4" data-title="AI & Machine Learning Workshop" aria-label="Play AI & ML video">
+              <span class="btn-ico">▶</span>
+            </button>
+          </div>
+          <div class="vlabel">
+            <h3>AI &amp; Machine Learning</h3>
+            <span class="vmeta">Models • MLOps</span>
+          </div>
+        </article>
+
+        <article class="vcard">
+          <div class="vthumb">
+            <img src="assets/training/cybersec.jpg" loading="lazy" alt="Cybersecurity training teaser" onerror="this.style.display='none'">
+            <button class="play-btn" data-video="assets/training/cybersec.mp4" data-title="Cybersecurity Essentials" aria-label="Play Cybersecurity video">
+              <span class="btn-ico">▶</span>
+            </button>
+          </div>
+          <div class="vlabel">
+            <h3>Cybersecurity</h3>
+            <span class="vmeta">OWASP • IR • Hardening</span>
+          </div>
+        </article>
+
+        <article class="vcard">
+          <div class="vthumb">
+            <img src="assets/training/data-python.jpg" loading="lazy" alt="Data Analytics with Python training teaser" onerror="this.style.display='none'">
+            <button class="play-btn" data-video="assets/training/data-python.mp4" data-title="Data to Decisions with Python" aria-label="Play Data Analytics video">
+              <span class="btn-ico">▶</span>
+            </button>
+          </div>
+          <div class="vlabel">
+            <h3>Data Analytics (Python)</h3>
+            <span class="vmeta">Pandas • Viz • Dashboards</span>
+          </div>
+        </article>
+
+        <article class="vcard">
+          <div class="vthumb">
+            <img src="assets/training/ccna.jpg" loading="lazy" alt="Networking & CCNA training teaser" onerror="this.style.display='none'">
+            <button class="play-btn" data-video="assets/training/ccna.mp4" data-title="Networking & CCNA" aria-label="Play CCNA video">
+              <span class="btn-ico">▶</span>
+            </button>
+          </div>
+          <div class="vlabel">
+            <h3>Networking &amp; CCNA</h3>
+            <span class="vmeta">Routing • Switching</span>
+          </div>
+        </article>
+
+        <article class="vcard">
+          <div class="vthumb">
+            <img src="assets/training/graphics.jpg" loading="lazy" alt="Graphic Designing training teaser" onerror="this.style.display='none'">
+            <button class="play-btn" data-video="assets/training/graphics.mp4" data-title="Graphic Designing Masterclass" aria-label="Play Graphics video">
+              <span class="btn-ico">▶</span>
+            </button>
+          </div>
+          <div class="vlabel">
+            <h3>Graphic Designing</h3>
+            <span class="vmeta">Brand • Layout • Assets</span>
+          </div>
+        </article>
+
+        <article class="vcard">
+          <div class="vthumb">
+            <img src="assets/training/digital-marketing.jpg" loading="lazy" alt="Digital Marketing training teaser" onerror="this.style.display='none'">
+            <button class="play-btn" data-video="assets/training/digital-marketing.mp4" data-title="Digital Marketing Accelerator" aria-label="Play Digital Marketing video">
+              <span class="btn-ico">▶</span>
+            </button>
+          </div>
+          <div class="vlabel">
+            <h3>Digital Marketing</h3>
+            <span class="vmeta">SEO • PPC • Analytics</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="cta-row" style="margin-top:16px;">
+        <a class="btn" href="training.html">Trainings</a>
+      </div>
+
+      <hr class="section-divider">
+    </div>
+  </section>
+
+  <!-- ================= Workshops & Webinars ================= -->
+  <section id="workshops" class="section workshops">
+    <div class="container">
+      <h2><span class="accent">Workshops &amp; Webinars</span></h2>
+
+      <div class="intro">
+        <div class="blurb card pro-card">
+          <p class="muted" style="margin-top:0;">
+            Hands-on, fast-paced sessions designed to level-up your team on real projects. Live Q&amp;A, guided labs, and post-session resources are included.
+          </p>
+          <ul class="bullets">
+            <li>⚡ <strong>Live</strong> &amp; <strong>On-demand</strong> delivery options</li>
+            <li>🧪 Lab environments &amp; project walkthroughs</li>
+            <li>📦 Templates, checklists &amp; code samples</li>
+          </ul>
+
+          <div class="cta-row" style="margin-top:14px;">
+            <a class="btn" href="training.html#workshops">Learn more</a>
+          </div>
+        </div>
+
+        <div class="thumb">
+          <div>
+            <div class="play" aria-hidden="true">▶</div>
+            <p style="margin:8px 0 0 0; font-weight:700;">60-second overview</p>
+            <p class="muted" style="margin:4px 0 0 0;">What to expect in our live sessions</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="deck">
+        <article class="event-card">
+          <h3>React Patterns for Production</h3>
+          <div class="event-meta">
+            <span class="badge">Live • Workshop</span>
+            <span class="badge">Intermediate</span>
+            <span class="badge">Code Labs</span>
+          </div>
+          <p class="event-desc">Hooks architecture, performance profiling, and clean state models for scalable apps.</p>
+          <div class="event-foot">
+            <span class="time">Nov 05 · 2.5 hrs</span>
+            <a class="btn secondary" href="training.html#react-workshop">Details</a>
+          </div>
+        </article>
+
+        <article class="event-card">
+          <h3>Secure Your Stack: Dev to Prod</h3>
+          <div class="event-meta">
+            <span class="badge">Webinar</span>
+            <span class="badge">All Levels</span>
+            <span class="badge">Security</span>
+          </div>
+          <p class="event-desc">OWASP, secrets management, CI/CD hardening, and live incident walkthrough.</p>
+          <div class="event-foot">
+            <span class="time">Nov 12 · 90 mins</span>
+            <a class="btn secondary" href="training.html#security-webinar">Details</a>
+          </div>
+        </article>
+
+        <article class="event-card">
+          <h3>Data to Decisions with Python</h3>
+          <div class="event-meta">
+            <span class="badge">Live • Workshop</span>
+            <span class="badge">Beginner-Friendly</span>
+            <span class="badge">Analytics</span>
+          </div>
+          <p class="event-desc">Pandas, visualization, and actionable dashboards you can ship the same day.</p>
+          <div class="event-foot">
+            <span class="time">Nov 19 · 3 hrs</span>
+            <a class="btn secondary" href="training.html#python-workshop">Details</a>
+          </div>
+        </article>
+      </div>
+
+      <hr class="section-divider">
+    </div>
+  </section>
+
+  <!-- ================= Achievements (Photo Showcase) ================= -->
+  <section id="achievements" class="section achievements">
+    <div class="container">
+      <h2><span class="accent">Our Achievements</span></h2>
+      <p class="sublead">Highlights from our journey — real wins, real impact. Awards, global reach, and the people we’ve upskilled along the way.</p>
+
+      <div class="ametrics" aria-label="Key performance indicators">
+        <div class="ametric">
+          <div class="ico">🏆</div>
+          <div>
+            <div class="val">8+</div>
+            <div class="lab">Industry Awards</div>
+          </div>
+        </div>
+        <div class="ametric">
+          <div class="ico">📦</div>
+          <div>
+            <div class="val">200+</div>
+            <div class="lab">Projects Delivered</div>
+          </div>
+        </div>
+        <div class="ametric">
+          <div class="ico">🌍</div>
+          <div>
+            <div class="val">10+</div>
+            <div class="lab">Countries Served</div>
+          </div>
+        </div>
+        <div class="ametric">
+          <div class="ico">🎓</div>
+          <div>
+            <div class="val">1000+</div>
+            <div class="lab">Learners Trained</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="agrid" aria-label="Achievements photo gallery">
+        <!-- UPDATED: Award (cybersecurity student at ceremony) -->
+        <figure class="acard wide">
+          <div class="aimg" data-parallax>
+            <img src="assets/achievements/01.jpg" loading="lazy" alt="Cybersecurity student receiving an award at a technology ceremony">
+            <span class="aglass"></span>
+            <span class="ribbon">🏆 Award</span>
+            <div class="chips" aria-hidden="true">
+              <span class="chip">Cybersecurity</span>
+              <span class="chip">2025</span>
+            </div>
+            <button class="zoom-btn" aria-label="Open image" data-full="https://source.unsplash.com/2400x1350/?cybersecurity,award,ceremony,student" data-title="Industry Excellence Award — Cybersecurity">🔍</button>
+          </div>
+          <figcaption class="alabel">
+            <h3>Industry Excellence Award 2025</h3>
+            <span class="atag">Awarded to an outstanding Cybersecurity graduate</span>
+          </figcaption>
+        </figure>
+
+        <!-- Corporate training -->
+        <figure class="acard tall">
+          <div class="aimg" data-parallax>
+            <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=1920&auto=format&fit=crop" loading="lazy" alt="Team in a modern training room working on laptops">
+            <span class="aglass"></span>
+            <span class="ribbon">🎓 Cohorts</span>
+            <div class="chips" aria-hidden="true">
+              <span class="chip">500+ Upskilled</span>
+              <span class="chip">React • Cloud • Sec</span>
+            </div>
+            <button class="zoom-btn" aria-label="Open image" data-full="https://images.unsplash.com/photo-1553877522-43269d4ea984?q=80&w=2400&auto=format&fit=crop" data-title="500+ Professionals Upskilled">🔍</button>
+          </div>
+          <figcaption class="alabel">
+            <h3>500+ Professionals Upskilled</h3>
+            <span class="atag">React • Cloud • Security bootcamps</span>
+          </figcaption>
+        </figure>
+
+        <!-- Hackathon -->
+        <figure class="acard">
+          <div class="aimg" data-parallax>
+            <img src="assets/achievements/03.jpg" loading="lazy" alt="Happy developers collaborating during a coding competition">
+            <span class="aglass"></span>
+            <span class="ribbon">🥇 Hackathon</span>
+            <div class="chips" aria-hidden="true">
+              <span class="chip">AI for Social Good</span>
+              <span class="chip">#1 National</span>
+            </div>
+            <button class="zoom-btn" aria-label="Open image" data-full="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=2400&auto=format&fit=crop" data-title="National Hackathon Winners">🔍</button>
+          </div>
+          <figcaption class="alabel">
+            <h3>National Hackathon Winners</h3>
+            <span class="atag">AI for Social Good</span>
+          </figcaption>
+        </figure>
+
+        <!-- Client success -->
+        <figure class="acard wide">
+          <div class="aimg" data-parallax>
+            <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=1920&auto=format&fit=crop" loading="lazy" alt="Analytics dashboard with growth charts on a laptop screen">
+            <span class="aglass"></span>
+            <span class="ribbon">📈 Growth</span>
+            <div class="chips" aria-hidden="true">
+              <span class="chip">200+ Projects</span>
+              <span class="chip">NPS 9.2</span>
+            </div>
+            <button class="zoom-btn" aria-label="Open image" data-full="https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=2400&auto=format&fit=crop" data-title="200+ Projects Delivered">🔍</button>
+          </div>
+          <figcaption class="alabel">
+            <h3>200+ Projects Delivered</h3>
+            <span class="atag">Web • Apps • Analytics</span>
+          </figcaption>
+        </figure>
+
+        <!-- Global reach -->
+        <figure class="acard">
+          <div class="aimg" data-parallax>
+            <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?q=80&w=1920&auto=format&fit=crop" loading="lazy" alt="Stylized world map representing international clients">
+            <span class="aglass"></span>
+            <span class="ribbon">🌍 Reach</span>
+            <div class="chips" aria-hidden="true">
+              <span class="chip">10+ Countries</span>
+              <span class="chip">NA • MEA • APAC</span>
+            </div>
+            <button class="zoom-btn" aria-label="Open image" data-full="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?q=80&w=2400&auto=format&fit=crop" data-title="Clients Across 10+ Countries">🔍</button>
+          </div>
+          <figcaption class="alabel">
+            <h3>Clients in 10+ Countries</h3>
+            <span class="atag">North America • MEA • APAC</span>
+          </figcaption>
+        </figure>
+
+        <!-- UPDATED: Students trained (AI computer lab training) -->
+        <figure class="acard tall">
+          <div class="aimg" data-parallax>
+            <img src="assets/achievements/02.jpg" loading="lazy" alt="Students in a computer lab receiving hands-on AI training">
+            <span class="aglass"></span>
+            <span class="ribbon">👩‍💻 Talent</span>
+            <div class="chips" aria-hidden="true">
+              <span class="chip">AI Lab</span>
+              <span class="chip">Instructor-led</span>
+            </div>
+            <button class="zoom-btn" aria-label="Open image" data-full="https://source.unsplash.com/2400x1350/?computer-lab,students,ai,training" data-title="AI Training — Computer Lab">🔍</button>
+          </div>
+          <figcaption class="alabel">
+            <h3>1000+ Students Trained</h3>
+            <span class="atag">Academy & partner programs</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <hr class="section-divider">
+    </div>
+  </section>
+ 
+  <!-- ================= Footer ================= -->
+  <footer>
+    <div class="container" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:32px; align-items:start;">
+      <div>
+        <h3>IT TechFusion Solutions</h3>
+        <p>Empowering businesses & individuals with cutting-edge IT services and professional trainings.</p>
+        <p>&copy; 2025 IT TechFusion Solutions. All rights reserved.</p>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <ul role="list" style="list-style:none; padding:0; margin:0;">
+          <li><a href="it services.html">Services</a></li>
+          <li><a href="training.html">Trainings</a></li>
+          <li><a href="career.html">Career</a></li>
+          <li><a href="about us.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#privacy">Privacy Policy</a></li>
+          <li><a href="#terms">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="https://twitter.com" target="_blank" aria-label="X (Twitter)">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1227" width="16" height="16" fill="currentColor"><path d="M713.6 521.7 1160 0H1065.5L667.7 450.9 357.3 0H0l468.3 682.2L0 1226.9h94.5l418.2-481.2 331 481.2H1200L713.6 521.7zM572.5 682.6 514.3 599 130 79h179.7l307.2 431.3 58.2 83.6 414.6 581.5h-179.6L572.5 682.6z"/></svg>
+          </a>
+          <a href="https://youtube.com" target="_blank" aria-label="YouTube">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" width="16" height="16" fill="currentColor"><path d="M549.7 124.1c-6.3-23.7-24.9-42.3-48.6-48.6C465.1 64 288 64 288 64S110.9 64 74.9 75.5c-23.7 6.3-42.3 24.9-48.6 48.6C16 160.1 16 256 16 256s0 95.9-10.3 131.9c6.3 23.7 24.9 42.3 48.6 48.6C110.9 448 288 448 288 448s177.1 0 213.1-11.5c23.7-6.3 42.3-24.9 48.6-48.6C560 351.9 560 256 560 256s0-95.9-10.3-131.9zM232 336V176l142.4 80-142.4 80z"/></svg>
+          </a>
+          <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="7" y1="10" x2="7" y2="17"/><line x1="7" y1="7" x2="7" y2="7"/><path d="M11 17v-4a3 3 0 0 1 6 0v4"/></svg>
+          </a>
+          <a href="https://instagram.com" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          </a>
+          <a href="https://discord.com" target="_blank" aria-label="Discord">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7c2-1 3-1 5-1s3 0 5 1"/><path d="M6 18c0-2 1-4 2-5"/><path d="M18 18c0-2-1-4-2-5"/><circle cx="9.5" cy="12" r="1"/><circle cx="14.5" cy="12" r="1"/><path d="M4 8c0 6 4 9 8 9s8-3 8-9"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating sticky CTA -->
+  <a class="sticky-cta" href="contact.html" aria-label="Contact IT TechFusion Solutions">
+    <span class="pulse" aria-hidden="true"></span>
+    <span>Get a Free Consultation</span>
+  </a>
+
+  <!-- ========== Scripts ========== -->
+  <script>
+    document.querySelectorAll('.nav-wrap a').forEach(a=>{
+      a.addEventListener('click',()=> {
+        const t=document.getElementById('nav-toggle');
+        if(t && t.checked) t.checked=false;
+      });
+    });
+
+    function normPath(p){
+      if(!p) return '/';
+      let x = p.toLowerCase().replace(/\/+$/,'');
+      if (x.endsWith('/index.html')) x = x.slice(0, -('/index.html'.length)) || '/';
+      return x || '/';
+    }
+    function setActiveNav(){
+      const here = new URL(window.location.href);
+      const herePath = normPath(here.pathname);
+      const hereHash = here.hash || '';
+
+      const defaultHashMap = {
+        '/': '#home',
+        '/index.html': '#home',
+      };
+
+      document.querySelectorAll('header .nav-wrap a').forEach(link=>{
+        link.classList.remove('active');
+        const u = new URL(link.href, window.location.origin);
+        const linkPath = normPath(u.pathname);
+        const linkHash = u.hash || '';
+
+        const sameFile = linkPath === herePath;
+        const bothNoHash = !linkHash && !hereHash;
+        const bothHome = (linkHash==='#home' || !linkHash) && (hereHash==='#home' || !hereHash);
+        const defaultForPage = !hereHash && linkHash && linkHash === (defaultHashMap[herePath] || '');
+
+        if (sameFile && (bothNoHash || bothHome || (linkHash && linkHash === hereHash) || defaultForPage)) {
+          link.classList.add('active');
+        }
+      });
+    }
+    window.addEventListener('DOMContentLoaded', setActiveNav);
+    window.addEventListener('hashchange', setActiveNav);
+  </script>
+
+  <script>
+    (function(){
+      const root = document.getElementById('heroCarousel');
+      if(!root) return;
+      const track = root.querySelector('.track');
+      const slides = Array.from(root.querySelectorAll('.slide'));
+      const dotsWrap = root.querySelector('.dots');
+
+      slides.forEach((_,i)=>{
+        const b = document.createElement('button');
+        b.className='dot' + (i===0?' active':'');
+        b.setAttribute('aria-label','Go to slide ' + (i+1));
+        b.addEventListener('click', ()=> go(i,true));
+        dotsWrap.appendChild(b);
+      });
+
+      const dots = Array.from(dotsWrap.children);
+      let idx = 0, timer = null, hover = false;
+
+      function go(i, user){
+        idx = (i + slides.length) % slides.length;
+        track.style.transform = `translateX(-${idx*100}%)`;
+        dots.forEach((d,di)=> d.classList.toggle('active', di===idx));
+        if(user) reset();
+      }
+      function next(){ go(idx+1); }
+      function prev(){ go(idx-1); }
+
+      function play(){
+        timer = setInterval(()=>{ if(!hover) next(); }, 4500);
+      }
+      function stop(){ clearInterval(timer); timer=null; }
+      function reset(){ stop(); play(); }
+
+      root.querySelector('.next').addEventListener('click', ()=> next());
+      root.querySelector('.prev').addEventListener('click', ()=> prev());
+      root.addEventListener('mouseenter', ()=> { hover = true; });
+      root.addEventListener('mouseleave', ()=> { hover = false; });
+
+      play();
+      window.addEventListener('resize', ()=> go(idx));
+    })();
+  </script>
+
+  <script>
+    (function(){
+      const bar = document.getElementById('scrollProgress');
+      function onScroll(){
+        const h = document.documentElement;
+        const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight);
+        bar.style.width = (scrolled * 100).toFixed(2) + '%';
+      }
+      window.addEventListener('scroll', onScroll, {passive:true});
+      onScroll();
+    })();
+  </script>
+
+  <!-- ===================== NEW: Video Modal Logic ===================== -->
+  <div class="video-modal" id="videoModal" aria-hidden="true" aria-label="Training video player">
+    <div class="video-shell" role="dialog" aria-modal="true" aria-labelledby="videoTitle">
+      <div class="video-head">
+        <h4 id="videoTitle">Playing…</h4>
+        <button class="video-close" id="videoClose" aria-label="Close video">✕</button>
+      </div>
+      <div class="video-body">
+        <!-- We create the video tag dynamically to ensure autoplay works reliably -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const modal = document.getElementById('videoModal');
+      const body = modal.querySelector('.video-body');
+      const titleEl = document.getElementById('videoTitle');
+      const closeBtn = document.getElementById('videoClose');
+
+      function openVideo(src, title){
+        body.innerHTML = '';
+        const v = document.createElement('video');
+        v.setAttribute('controls','');
+        v.setAttribute('playsinline','');
+        v.setAttribute('muted','');
+        v.autoplay = true;
+        v.innerHTML = `<source src="${src}" type="video/mp4">`;
+        body.appendChild(v);
+        titleEl.textContent = title || 'Training Video';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden','false');
+        v.addEventListener('playing', ()=> { try{ v.muted = false; }catch(e){} }, { once:true });
+      }
+
+      function closeVideo(){
+        const vid = body.querySelector('video');
+        if(vid){ try{ vid.pause(); }catch(e){} }
+        body.innerHTML = '';
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden','true');
+      }
+
+      document.addEventListener('click', function(e){
+        const btn = e.target.closest('.play-btn');
+        if(!btn) return;
+        const src = btn.getAttribute('data-video');
+        const title = btn.getAttribute('data-title') || btn.closest('.vcard')?.querySelector('.vlabel h3')?.textContent || 'Training Video';
+        if(src){ openVideo(src, title); }
+      });
+
+      closeBtn.addEventListener('click', closeVideo);
+      modal.addEventListener('click', (e)=> {
+        if(e.target === modal) closeVideo();
+      });
+      window.addEventListener('keydown', (e)=>{
+        if(e.key === 'Escape' && modal.classList.contains('open')) closeVideo();
+      });
+    })();
+  </script>
+
+  <!-- ===================== NEW: Image Lightbox for Achievements ===================== -->
+  <div class="image-modal" id="imageModal" aria-hidden="true" aria-label="Image viewer">
+    <div class="image-shell" role="dialog" aria-modal="true" aria-labelledby="imageTitle">
+      <div class="image-head">
+        <h4 id="imageTitle">Preview</h4>
+        <button class="image-close" id="imageClose" aria-label="Close image">✕</button>
+      </div>
+      <div class="image-body">
+        <!-- full-size image injected here -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const modal = document.getElementById('imageModal');
+      const body = modal.querySelector('.image-body');
+      const titleEl = document.getElementById('imageTitle');
+      const closeBtn = document.getElementById('imageClose');
+
+      function openImage(src, title){
+        body.innerHTML = '';
+        const img = document.createElement('img');
+        img.alt = title || 'Achievement';
+        img.loading = 'eager';
+        img.src = src;
+        body.appendChild(img);
+        titleEl.textContent = title || 'Achievement';
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden','false');
+      }
+      function closeImage(){
+        body.innerHTML = '';
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden','true');
+      }
+
+      document.addEventListener('click', function(e){
+        const z = e.target.closest('.zoom-btn');
+        if(z){
+          const src = z.getAttribute('data-full');
+          const title = z.getAttribute('data-title') || z.closest('.acard')?.querySelector('.alabel h3')?.textContent || 'Achievement';
+          if(src) openImage(src, title);
+          return;
+        }
+        const aimg = e.target.closest('.acard .aimg');
+        if(aimg && !e.target.classList.contains('zoom-btn')){
+          const imgEl = aimg.querySelector('img');
+          const src = imgEl?.getAttribute('src');
+          const title = aimg.closest('.acard')?.querySelector('.alabel h3')?.textContent || 'Achievement';
+          if(src) openImage(src, title);
+        }
+      });
+
+      closeBtn.addEventListener('click', closeImage);
+      modal.addEventListener('click', (e)=> { if(e.target === modal) closeImage(); });
+      window.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && modal.classList.contains('open')) closeImage(); });
+    })();
+  </script>
+
+  <!-- ===================== NEW: Achievements reveal + parallax ===================== -->
+  <script>
+    (function(){
+      const items = document.querySelectorAll('#achievements .acard');
+      if(!('IntersectionObserver' in window) || !items.length) {
+        items.forEach(el => el.classList.add('is-in'));
+        return;
+      }
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, {threshold: 0.16});
+      items.forEach(el=> io.observe(el));
+    })();
+
+    (function(){
+      const frames = document.querySelectorAll('#achievements .aimg[data-parallax]');
+      frames.forEach(frame=>{
+        const img = frame.querySelector('img');
+        let raf = null;
+        function onMove(e){
+          const rect = frame.getBoundingClientRect();
+          const cx = (e.clientX - rect.left) / rect.width - 0.5;
+          const cy = (e.clientY - rect.top) / rect.height - 0.5;
+          const tx = cx * 6;
+          const ty = cy * 6;
+          if(raf) cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(()=> {
+            img.style.transform = `scale(1.1) translate(${tx}px, ${ty}px)`;
+          });
+        }
+        function reset(){
+          if(raf) cancelAnimationFrame(raf);
+          img.style.transform = '';
+        }
+        frame.addEventListener('mousemove', onMove);
+        frame.addEventListener('mouseleave', reset);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us - IT Tech Fusion Solutions</title>
+  <link rel="stylesheet" href="style.css"/>
+
+  <!-- Header guards to match index.html (brand pinned left, nav right, no overlap) -->
+  <style>
+    :root{
+      --logo-size: 48px;
+      --header-height: 96px;
+    }
+    header{ margin:0 !important; padding:0 !important; }
+    header .container{
+      margin:0 auto;
+      padding-left:0 !important; padding-right:0 !important;
+      padding-top:0 !important;  padding-bottom:0 !important;
+      min-height:var(--header-height); display:block;
+    }
+    header nav{
+      padding:0 !important;
+      min-height:var(--header-height);
+    }
+    header nav > a.brand.logo{ grid-column:1; grid-row:1; }
+    header nav > .nav-wrap{ grid-column:3; grid-row:1; }
+    header nav > #nav-toggle,
+    header nav > .hamburger{ grid-column:3; grid-row:1; }
+
+    header .brand.logo{
+      margin:0 !important; padding:0 !important; align-items:center;
+      max-width:clamp(200px, 36vw, 360px);
+      overflow:hidden; flex-shrink:1; position:relative; z-index:1;
+      display:flex; gap:12px; text-decoration:none;
+    }
+    header .brand.logo img{
+      display:block; height:var(--logo-size); width:var(--logo-size);
+      object-fit:contain; border-radius:6px; flex:0 0 auto;
+    }
+    header .brand.logo h3{
+      margin:0 !important; padding:0 !important; line-height:1;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+      font-size:clamp(1rem, 1.25vw, 1.125rem); font-weight:700;
+    }
+    header .nav-wrap{ justify-self:end; position:relative; z-index:2; }
+    header .nav-wrap a{ font-size:clamp(1rem, 1.2vw, 1.15rem); white-space:nowrap; }
+
+    /* Offset main content if header is sticky */
+    main{ padding-top:var(--header-height); }
+
+    @media (max-width: 480px){
+      :root{ --header-height: 88px; }
+      header .container, header nav{ min-height:var(--header-height); }
+      main{ padding-top:var(--header-height); }
+    }
+  </style>
+
+  <!-- Page-local polish (additive only) -->
+  <style>
+    /* Prevent accidental inner scrollbars */
+    html, body { overflow-x: clip; }
+    section, .container { overflow: visible; }
+
+    /* INTRO */
+    #about-intro{
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto 22px;
+    }
+    #about-intro .headline{
+      font-size: clamp(26px, 4.5vw, 46px);
+      line-height: 1.12;
+      margin-bottom: 10px;
+    }
+    #about-intro p{
+      color: rgba(233,238,247,.92);
+      font-size: clamp(16px, 1.6vw, 18px);
+      line-height: 1.7;
+      text-wrap: balance;
+      margin: 0 auto;
+    }
+
+    /* ======== MESSAGE FROM CEO – merged photo+text (Photoshop-like blend) ======== */
+    .about-row{
+      display: grid;
+      grid-template-columns: 520px 1fr;
+      gap: 0;
+      align-items: stretch;
+      position: relative;
+    }
+    @media (max-width: 1100px){
+      .about-row{ grid-template-columns: 420px 1fr; }
+    }
+    @media (max-width: 960px){
+      .about-row{ grid-template-columns: 1fr; }
+    }
+
+    .about-photo-wrap{
+      position: relative;
+      border-radius: 22px 0 0 22px;
+      overflow: hidden;
+      min-height: 420px;
+      box-shadow: 0 16px 36px rgba(0,0,0,.35);
+      border: 1px solid rgba(255,255,255,.14);
+      background: #0f1524;
+      isolation: isolate;
+    }
+    .about-photo{
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: saturate(1.02) contrast(1.02);
+      transform: scale(1.02);
+    }
+    .about-photo-wrap::after{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        linear-gradient(90deg, rgba(8,12,22,.0) 50%, rgba(8,12,22,.55) 75%, rgba(8,12,22,.85) 100%),
+        radial-gradient(120% 100% at -10% 50%, rgba(123,92,255,.20), transparent 55%);
+      mix-blend-mode: screen;
+      pointer-events:none;
+    }
+
+    .about-text{
+      position: relative;
+      z-index: 1;
+      margin-left: -60px;  /* overlap the image */
+      display: grid;
+      align-content: center;
+      gap: 10px;
+    }
+    @media (max-width: 960px){
+      .about-text{ margin-left: 0; margin-top: -14px; }
+    }
+
+    .section-title{
+      font-size: clamp(22px, 3.2vw, 34px);
+      font-weight: 800;
+      letter-spacing: .2px;
+      margin: 0 0 12px 0;
+      background: linear-gradient(90deg, #a6e1ff 0%, #cdb8ff 50%, #9bd6ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-align: left;
+    }
+
+    /* ======== Mission & Vision (H1 centered, card-less) ======== */
+    .nv-section{ position: relative; isolation: isolate; padding-top: 8px; }
+
+    .nv-head{
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(12px, 2.2vw, 18px);
+      align-items: start;
+      text-align: center;
+      justify-items: center;
+    }
+
+    .nv-h1{
+      margin: 0;
+      font-size: clamp(28px, 5vw, 46px);
+      line-height: 1.12;
+      font-weight: 900;
+      letter-spacing: .2px;
+    }
+    .nv-body{
+      margin-top: 6px;
+      color: rgba(233,238,247,.9);
+      line-height: 1.85;
+      font-size: clamp(15.5px, 1.5vw, 18px);
+      max-width: 82ch;
+    }
+
+    /* Elegant inline KPI stats (no buttons, no borders) */
+    .nv-stats{
+      display:flex; gap: 24px; flex-wrap:wrap; align-items:center; justify-content:center;
+      margin-top: 10px;
+    }
+    .nv-stat{
+      display:flex; align-items:baseline; gap:10px;
+    }
+    .nv-stat .value{
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: .2px;
+      background: linear-gradient(90deg, #c7e7ff, #e7dcff);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .nv-stat .label{
+      font-size: clamp(14px, 1.6vw, 16px);
+      color: rgba(233,238,247,.90);
+      letter-spacing: .2px;
+      font-weight: 600;
+      opacity: .95;
+    }
+
+    /* Section separators (Mission & Vision) */
+    .section-hr{
+      margin: 18px auto 0;
+      width: min(900px, 92%);
+      height: 1px;
+      border: 0;
+      background: linear-gradient(90deg, rgba(255,255,255,0), rgba(164,196,255,.55), rgba(255,255,255,0));
+      opacity: .85;
+    }
+
+    /* PRINCIPLES – heading like Mission/Vision */
+    .principles-wrap{ position: relative; isolation: isolate; overflow: visible; }
+    .principles-wrap::before{
+      content:""; position:absolute; inset:-4rem -2rem;
+      background:
+        radial-gradient(700px 300px at 10% 10%, rgba(123,92,255,.11), transparent 60%),
+        radial-gradient(600px 280px at 90% 0%, rgba(76,201,240,.10), transparent 65%);
+      z-index:-1; pointer-events:none; filter: blur(0.4px);
+    }
+    .principles-head{ text-align: center; margin-bottom: 10px; }
+    .principles-eyebrow{
+      display:inline-block; font-weight:800; text-transform:uppercase; letter-spacing:.6px;
+      color: var(--accent); margin-bottom:6px; font-size: 12.5px;
+    }
+    .principles-title{
+      margin: 0;
+      font-size: clamp(28px, 5vw, 46px);
+      line-height: 1.12;
+      font-weight: 900;
+      letter-spacing: .2px;
+    }
+    .principles-sub{
+      margin: 6px 0 0 0;
+      font-size: clamp(18px, 2.6vw, 22px);
+      font-weight: 800;
+      letter-spacing: .2px;
+      background: linear-gradient(90deg, #bde7ff, #d6c6ff);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      opacity: .98;
+    }
+
+    .principles-grid{
+      display: grid; gap: 18px; grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+      margin-top: 16px; align-items: stretch;
+    }
+    .principle-card{
+      position: relative; border-radius: 24px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.18);
+      background:
+        radial-gradient(80% 140% at 80% -10%, rgba(123,92,255,.12), transparent 60%),
+        radial-gradient(60% 120% at 0% 110%, rgba(76,201,240,.10), transparent 60%),
+        rgba(255,255,255,.06);
+      box-shadow: 0 22px 50px rgba(0,0,0,.32);
+      transform: translateZ(0);
+      transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s ease, border-color .3s ease, filter .5s ease;
+      will-change: transform;
+      display: grid; grid-template-rows: auto 1fr;
+    }
+    .principle-card::before{
+      content:""; position:absolute; inset:-1px; border-radius: inherit; padding: 1px;
+      background: conic-gradient(from 0deg,
+        rgba(76,201,240,.0) 0deg,
+        rgba(76,201,240,.6) 100deg,
+        rgba(123,92,255,.6) 220deg,
+        rgba(76,201,240,.6) 330deg,
+        rgba(76,201,240,.0) 360deg);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      animation: xhalo 12s linear infinite; opacity: .55; pointer-events:none;
+    }
+    @keyframes xhalo { to{ transform: rotate(360deg) } }
+    .principle-inner{ padding: 22px 22px 18px; }
+    .principle-title{
+      margin:0; font-size: clamp(18px, 2.4vw, 22px); font-weight: 800; letter-spacing: .2px; line-height: 1.15;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: calc(2 * 1.15em);
+      margin-bottom: 6px;
+    }
+    .principle-body{ color: rgba(233,238,247,.92); line-height: 1.7; font-size: 15px; margin-top: 4px; }
+    .principle-card:hover{
+      transform: translateY(-14px) rotateX(3deg) rotateY(-2.5deg) scale(1.01);
+      box-shadow: 0 28px 70px rgba(123,92,255,.30), 0 10px 30px rgba(0,0,0,.45);
+      border-color: rgba(255,255,255,.26); filter: saturate(1.08);
+    }
+
+    /* CTA – multi-phase background & text transitions + first-view doors */
+    #cta{
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 6vw, 56px) 20px;
+      border-radius: 26px;
+      isolation: isolate;
+
+      animation: ctaCycle 18s ease-in-out infinite;
+      color: #ffffff;
+    }
+
+    @keyframes ctaCycle{
+      0%   { background:#0b1117; color:#ffffff; }
+      20%  { background:#0b1117; color:#ffffff; }
+      25%  { background:linear-gradient(135deg,#0b1117 0%,#1a2a44 25%,#233b66 55%,#314d86 100%); color:#eaf3ff; }
+      45%  { background:linear-gradient(135deg,#0b1117 0%,#1a2a44 25%,#233b66 55%,#314d86 100%); color:#eaf3ff; }
+      55%  { background:#ffffff; color:#0b1117; }
+      75%  { background:#f7fbff; color:#0b1117; }
+      85%  { background:linear-gradient(135deg,#f4f7ff 0%,#ece9ff 50%,#e6f4ff 100%); color:#0b1117; }
+      100% { background:linear-gradient(135deg,#eef3ff 0%,#e9e5ff 50%,#e6f4ff 100%); color:#0b1117; }
+    }
+
+    .cta-inner{
+      position: relative;
+      text-align: center;
+      z-index: 2;
+      transition: color .6s ease;
+    }
+    .cta-inner h2{
+      font-size: clamp(24px, 3.8vw, 38px);
+      margin: 0 0 8px 0;
+      font-weight: 900;
+      letter-spacing: .2px;
+    }
+    .cta-inner p{
+      margin: 0 0 14px 0;
+      font-size: clamp(15px, 1.8vw, 18px);
+      opacity: .92;
+    }
+
+    #cta::before,
+    #cta::after{
+      content:"";
+      position:absolute; top:0; bottom:0; width: 50%;
+      background: #0b1117;
+      z-index:1;
+      transition: transform 1.2s cubic-bezier(.2,.8,.2,1);
+    }
+    #cta::before{ left:0; transform: translateX(0); }
+    #cta::after { right:0; transform: translateX(0); }
+    #cta .light-bg{
+      position:absolute; inset:0; z-index:0;
+      background: radial-gradient(120% 120% at 50% 0%, #ffffff, #f7fbff 60%, #eef6ff 100%);
+      opacity: 0; transition: opacity .6s ease;
+    }
+    #cta.open::before{ transform: translateX(-102%); }
+    #cta.open::after { transform: translateX(102%); }
+    #cta.open .light-bg{ opacity: 1; }
+
+    .btn.cta{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 800;
+      letter-spacing: .3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #00131b;
+      border: 1px solid rgba(0,0,0,.08);
+      box-shadow: 0 8px 20px rgba(123,92,255,.25);
+      min-width: 180px;
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    }
+    .btn.cta:hover{ transform: translateY(-2px); box-shadow: 0 12px 28px rgba(123,92,255,.32); }
+
+    /* Universal reveal animation */
+    .reveal-card{ opacity: 0; transform: translateY(18px) scale(.985); will-change: transform, opacity; }
+    .reveal-card.is-in{ animation: flyUp .85s cubic-bezier(.2,.8,.2,1) forwards; }
+    @keyframes flyUp{
+      0% { opacity:0; transform: translateY(18px) scale(.985); }
+      60%{ opacity:1; transform: translateY(-2px) scale(1.003); }
+      100%{ opacity:1; transform: translateY(0) scale(1); }
+    }
+    [data-reveal-stagger] > .reveal-card:nth-child(1){ animation-delay: .05s; }
+    [data-reveal-stagger] > .reveal-card:nth-child(2){ animation-delay: .12s; }
+    [data-reveal-stagger] > .reveal-card:nth-child(3){ animation-delay: .20s; }
+    [data-reveal-stagger] > .reveal-card:nth-child(4){ animation-delay: .28s; }
+    [data-reveal-stagger] > .reveal-card:nth-child(5){ animation-delay: .36s; }
+    [data-reveal-stagger] > .reveal-card:nth-child(6){ animation-delay: .44s; }
+
+    @media (prefers-reduced-motion: reduce){
+      .reveal-card, .principle-card{ animation: none !important; transition: none !important; }
+      .reveal-card{ opacity:1 !important; transform: none !important; }
+      #cta, #cta::before, #cta::after{ animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= Header / Navigation (identical to index.html) ================= -->
+  <header class="reveal">
+    <div class="container">
+      <!-- Grid so brand stays top-left and nav never overlaps it -->
+      <nav style="display:grid; grid-template-columns:auto 1fr auto; align-items:center; column-gap:44px;">
+        <!-- Brand -->
+        <a href="index.html" class="brand logo" aria-label="IT TechFusion Solutions Home">
+          <img src="logo.jpg" alt="IT TechFusion Solutions logo" />
+          <h3>IT TechFusion Solutions</h3>
+        </a>
+
+        <!-- Mobile toggle -->
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
+        <label for="nav-toggle" class="hamburger" aria-hidden="true">
+          <span class="line"></span>
+        </label>
+
+        <!-- Primary Menu -->
+        <div class="nav-wrap" role="navigation" aria-label="Primary">
+          <ul>
+            <li class="nav-item"><label for="nav-toggle"><a href="index.html#home">Home</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="it services.html">Services</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="training.html">Trainings</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="career.html">Career</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a class="active" href="about us.html">About Us</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="contact.html">Contact Us</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="meetteam.html">Meet the Team</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="index.html#privacy">Privacy policy</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="index.html#terms">Terms and condition</a></label></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- (1) close mobile menu on link click; (2) mark active nav for the current view -->
+  <script>
+    // Close the mobile drawer when a link is clicked
+    document.querySelectorAll('.nav-wrap a').forEach(a=>{
+      a.addEventListener('click',()=> {
+        const t=document.getElementById('nav-toggle');
+        if(t && t.checked) t.checked=false;
+      });
+    });
+
+    // Active-state logic so underline appears ONLY on the viewed page/section
+    function normPath(p){
+      if(!p) return '/';
+      let x = p.toLowerCase().replace(/\/+$/,'');
+      if (x.endsWith('/index.html')) x = x.slice(0, -('/index.html'.length)) || '/';
+      return x || '/';
+    }
+    function setActiveNav(){
+      const here = new URL(window.location.href);
+      const herePath = normPath(here.pathname);
+      const hereHash = here.hash || '';
+
+      const defaultHashMap = {
+        '/': '#home',
+        '/index.html': '#home',
+        '/privacy.html': '#privacy',
+        '/terms.html': '#terms'
+      };
+
+      document.querySelectorAll('header .nav-wrap a').forEach(link=>{
+        link.classList.remove('active');
+        const u = new URL(link.href, window.location.origin);
+        const linkPath = normPath(u.pathname);
+        const linkHash = u.hash || '';
+
+        const sameFile = linkPath === herePath;
+        const bothNoHash = !linkHash && !hereHash;
+        const bothHome = (linkHash==='#home' || !linkHash) && (hereHash==='#home' || !hereHash);
+        const defaultForPage = !hereHash && linkHash && linkHash === (defaultHashMap[herePath] || '');
+
+        if (sameFile && (bothNoHash || bothHome || (linkHash && linkHash === hereHash) || defaultForPage)) {
+          link.classList.add('active');
+        }
+      });
+    }
+    window.addEventListener('DOMContentLoaded', setActiveNav);
+    window.addEventListener('hashchange', setActiveNav);
+  </script>
+
+  <!-- Fallback robust highlighter -->
+  <script>
+    (function () {
+      var here = decodeURIComponent(location.pathname.split('/').pop() || 'index.html').toLowerCase();
+      document.querySelectorAll('.nav-wrap a').forEach(function (a) {
+        var href = a.getAttribute('href') || '';
+        var file = decodeURIComponent(href.split('#')[0] || '').toLowerCase();
+        if (!file) return;
+        if (file === here) a.classList.add('active'); else a.classList.remove('active');
+      });
+    })();
+  </script>
+
+  <main class="container section">
+    <!-- INTRO -->
+    <section id="about-intro" class="reveal">
+      <h1 class="headline reveal-card">Driven by Purpose, Inspired by the Future</h1>
+      <p class="reveal-card">We transform the digital landscape with modern, secure, and outcome-driven technology. From cybersecurity and AI to cloud platforms and application modernization, we help teams ship real value—fast and sustainably.</p>
+    </section>
+
+    <!-- MESSAGE FROM CEO (merged image + text) -->
+    <section id="about-ceo" class="section">
+      <div class="container">
+        <div class="about-row" data-reveal-stagger>
+          <div class="about-photo-wrap reveal-card">
+            <picture>
+              <img
+                class="about-photo"
+                src="https://images.pexels.com/photos/30004322/pexels-photo-30004322.jpeg?cs=srgb&fm=jpg&q=90&w=1200"
+                alt="Founder & CEO — professional studio headshot in blazer"
+                loading="eager" fetchpriority="high" decoding="async"
+                style="object-fit:cover; object-position:50% 25%;"
+              >
+            </picture>
+          </div>
+
+          <div class="about-text">
+            <h2 class="section-title">Message from CEO</h2>
+            <div class="about-blend reveal-card">
+              <p>
+                Our goal is to empower both businesses & individuals by offering comprehensive services and training programs.
+                Our team of experts is dedicated to pushing the boundaries of technology to deliver solutions that meet the ever-evolving needs of our clients.
+              </p>
+              <p>
+                Today we enable teams across industries to adopt secure cloud, modern data platforms, and practical AI—always with
+                production in sight and people at the center. The result is a steady cadence of outcomes that compounds over time.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MISSION -->
+    <section id="mission" class="section nv-section">
+      <div class="container">
+        <div class="nv-head reveal-card">
+          <h1 class="nv-h1">Our Mission</h1>
+          <p class="nv-body">
+            Our mission is to continuously innovate and lead the way in IT services and training across diverse domains.
+            We transform knowledge into expertise, empowering our clients to thrive in the digital world. Through
+            cutting-edge solutions and comprehensive training programs, we aim to drive success for businesses and
+            individuals alike.
+          </p>
+        </div>
+
+        <!-- Professional inline stat -->
+        <div class="nv-stats">
+          <div class="nv-stat reveal-card">
+            <span class="value">5k+</span><span class="label">Clients Served</span>
+          </div>
+        </div>
+
+        <hr class="section-hr">
+      </div>
+    </section>
+
+    <!-- VISION -->
+    <section id="vision" class="section nv-section">
+      <div class="container">
+        <div class="nv-head reveal-card">
+          <h1 class="nv-h1">Our Vision</h1>
+          <p class="nv-body">
+            Our vision is to empower tomorrow’s innovators by leading with innovation today. We aspire to be the bridge
+            to IT excellence, staying at the forefront of technology and shaping the digital landscape. At IT TechFusion
+            Solutions, we envision a future where technology empowers and transforms lives, providing state-of-the-art
+            services and promoting digital literacy.
+          </p>
+        </div>
+
+        <!-- Professional inline stat -->
+        <div class="nv-stats">
+          <div class="nv-stat reveal-card">
+            <span class="value">10k+</span><span class="label">Training Hours</span>
+          </div>
+        </div>
+
+        <hr class="section-hr">
+      </div>
+    </section>
+
+    <!-- PRINCIPLES -->
+    <section id="principles" class="section principles-wrap">
+      <div class="container">
+        <div class="principles-head">
+          <p class="principles-eyebrow reveal-card">The Heart of Who We Are</p>
+          <h2 class="principles-title reveal-card">Principles</h2>
+          <p class="principles-sub reveal-card">That Drive Our Every Decision</p>
+        </div>
+
+        <div class="principles-grid" data-reveal-stagger>
+          <article class="principle-card reveal-card">
+            <div class="principle-inner">
+              <h3 class="principle-title">Customer Centricity</h3>
+              <p class="principle-body">We prioritize outcomes over outputs. Every engagement begins with clarity of goals and ends with measurable impact.</p>
+            </div>
+          </article>
+          <article class="principle-card reveal-card">
+            <div class="principle-inner">
+              <h3 class="principle-title">Integrity</h3>
+              <p class="principle-body">Transparent, ethical, and reliable—trust is our default operating mode across strategy, delivery, and support.</p>
+            </div>
+          </article>
+          <article class="principle-card reveal-card">
+            <div class="principle-inner">
+              <h3 class="principle-title">Excellence</h3>
+              <p class="principle-body">Modern engineering practices, tight feedback cycles, and secure-by-default patterns ensure quality you can run.</p>
+            </div>
+          </article>
+          <article class="principle-card reveal-card">
+            <div class="principle-inner">
+              <h3 class="principle-title">Collaboration</h3>
+              <p class="principle-body">We work as one integrated team—pairing, co-designing, and co-shipping to transfer capability as we deliver.</p>
+            </div>
+          </article>
+          <article class="principle-card reveal-card">
+            <div class="principle-inner">
+              <h3 class="principle-title">Sustainability</h3>
+              <p class="principle-body">Maintainable architectures, right-sized tooling, and responsible operations that scale with your business.</p>
+            </div>
+          </article>
+          <article class="principle-card reveal-card">
+            <div class="principle-inner">
+              <h3 class="principle-title">Continuous Learning</h3>
+              <p class="principle-body">We invest in people and practice—mentoring, workshops, and playbooks—to keep teams sharp and future-ready.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA with doors + multi-phase transitions -->
+    <section id="cta" class="section">
+      <div class="light-bg" aria-hidden="true"></div>
+      <div class="cta-inner reveal-card">
+        <h2>Ignite Possibilities – Lead the Future</h2>
+        <p>Partner with IT TechFusion Solutions for transformative solutions, training, and sustainable delivery.</p>
+        <a class="btn cta" href="contact.html" aria-label="Contact our team">Meet the team</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (unchanged) -->
+  <footer>
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 32px; align-items: start;">
+      <div>
+        <h3>IT Tech Fusion Solutions</h3>
+        <p>Empowering businesses & individuals with cutting-edge IT services and professional trainings.</p>
+        <p>&copy; 2025 IT Tech Fusion Solutions. All rights reserved.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul role="list" style="list-style:none; padding:0; margin:0;">
+          <li><a href="it services.html">Services</a></li>
+          <li><a href="training.html">Trainings</a></li>
+          <li><a href="career.html">Career</a></li>
+          <li><a href="about us.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="index.html#privacy">Privacy Policy</a></li>
+          <li><a href="index.html#terms">Terms & Conditions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="https://twitter.com" target="_blank" aria-label="X (Twitter)">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1227" width="16" height="16" fill="currentColor"><path d="M713.6 521.7 1160 0H1065.5L667.7 450.9 357.3 0H0l468.3 682.2L0 1226.9h94.5l418.2-481.2 331 481.2H1200L713.6 521.7zM572.5 682.6 514.3 599 130 79h179.7l307.2 431.3 58.2 83.6 414.6 581.5h-179.6L572.5 682.6z"/></svg>
+          </a>
+          <a href="https://youtube.com" target="_blank" aria-label="YouTube">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" width="16" height="16" fill="currentColor"><path d="M549.7 124.1c-6.3-23.7-24.9-42.3-48.6-48.6C465.1 64 288 64 288 64S110.9 64 74.9 75.5c-23.7 6.3-42.3 24.9-48.6 48.6C16 160.1 16 256 16 256s0 95.9 10.3 131.9c6.3 23.7 24.9 42.3 48.6 48.6C110.9 448 288 448 288 448s177.1 0 213.1-11.5c23.7-6.3 42.3-24.9 48.6-48.6C560 351.9 560 256 560 256s0-95.9-10.3-131.9zM232 336V176l142.4 80-142.4 80z"/></svg>
+          </a>
+          <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="7" y1="10" x2="7" y2="17"/><line x1="7" y1="7" x2="7" y2="7"/><path d="M11 17v-4a3 3 0 0 1 6 0v4"/></svg>
+          </a>
+          <a href="https://instagram.com" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          </a>
+          <a href="https://discord.com" target="_blank" aria-label="Discord">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7c2-1 3-1 5-1s3 0 5 1"/><path d="M6 18c0-2 1-4 2-5"/><path d="M18 18c0-2-1-4-2-5"/><circle cx="9.5" cy="12" r="1"/><circle cx="14.5" cy="12" r="1"/><path d="M4 8c0 6 4 9 8 9s8-3 8-9"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- IntersectionObserver: reveal + open CTA doors -->
+  <script>
+    (function(){
+      const els = document.querySelectorAll('.reveal-card');
+      const cta = document.querySelector('#cta');
+      if (!els.length && !cta) return;
+
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reduce) {
+        els.forEach(el => el.classList.add('is-in'));
+        if (cta) cta.classList.add('open');
+        return;
+      }
+
+      // Reveal animation
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){
+            e.target.classList.add('is-in');
+            io.unobserve(e.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+      els.forEach(el=> io.observe(el));
+
+      // CTA doors animation (open when visible)
+      if (cta){
+        const io2 = new IntersectionObserver((entries)=>{
+          entries.forEach(e=>{
+            if(e.isIntersecting){
+              cta.classList.add('open');
+              io2.unobserve(cta);
+            }
+          });
+        }, { threshold: 0.25 });
+        io2.observe(cta);
+      }
+    })();
+  </script>
+
+  <!-- Legacy simple highlighter (kept for redundancy) -->
+  <script>
+    (function () {
+      var here = decodeURIComponent(location.pathname.split('/').pop() || 'index.html').toLowerCase();
+      document.querySelectorAll('.nav-wrap a').forEach(function (a) {
+        var href = a.getAttribute('href') || '';
+        var file = decodeURIComponent(href.split('#')[0] || '').toLowerCase();
+        if (!file) return;
+        if (file === here) a.classList.add('active'); else a.classList.remove('active');
+      });
+    })();
+  </script>
+</body>
+</html>

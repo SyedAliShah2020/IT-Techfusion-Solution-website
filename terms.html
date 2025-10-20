@@ -1,0 +1,481 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Terms of Service — IT TechFusion Solutions</title>
+  <meta name="description" content="Master Terms of Service governing IT TechFusion Solutions' website, professional IT services, and training programs." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="logo.jpg">
+
+  <!-- ===== Header helpers matched to index.html for identical rendering ===== -->
+  <style>
+    :root{ --logo-size:48px; --header-height:96px; }
+
+    /* Match index.html exactly: no header padding, container neutral, grid managed by stylesheet */
+    header{ margin:0 !important; padding:0 !important; }
+    header .container{
+      margin:0 auto;
+      padding-left:0 !important;
+      padding-right:0 !important;
+      padding-top:0 !important;
+      padding-bottom:0 !important;
+      min-height:var(--header-height);
+      display:block;
+    }
+    header nav{
+      /* let style.css manage grid/flex; keep min-height & zero padding like index */
+      padding:0 !important;
+      min-height:var(--header-height);
+    }
+
+    /* Explicit grid placement to keep items in their lanes (same as index) */
+    header nav > a.brand.logo{ grid-column:1; grid-row:1; }
+    header nav > .nav-wrap{ grid-column:3; grid-row:1; }
+    header nav > #nav-toggle,
+    header nav > .hamburger{ grid-column:3; grid-row:1; }
+
+    /* Brand styles (mirrors index inline sizing) */
+    header .brand.logo{
+      margin:0 !important;
+      padding:0 !important;
+      align-items:center;
+      overflow:hidden;
+      flex-shrink:1;
+      position:relative; z-index:1;
+      display:flex;
+      gap:10px;
+      text-decoration:none;
+    }
+    header .brand.logo img{
+      display:block;
+      margin:0 !important;
+      padding:0 !important;
+      height:var(--logo-size);
+      width:var(--logo-size);
+      object-fit:contain;
+      border-radius:6px;
+      flex:0 0 auto;
+    }
+    header .brand.logo h3{
+      margin:0 !important;
+      padding:0 !important;
+      line-height:1;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      font-size:clamp(1rem, 1.25vw, 1.125rem);
+      font-weight:700;
+    }
+
+    /* Ensure main content clears sticky header height like index */
+    main{ padding-top:var(--header-height); }
+
+    /* ===== Distinct legal page look (kept from your original) ===== */
+    .tos-hero{
+      margin-top: calc(var(--header-height) * 0.25);
+      border-radius: 18px;
+      padding: 22px 18px;
+      background:
+        radial-gradient(120% 100% at 0% 0%, rgba(76,201,240,.15), transparent 55%),
+        radial-gradient(120% 100% at 100% 0%, rgba(123,92,255,.16), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      box-shadow: 0 18px 48px rgba(0,0,0,.25);
+      border: 1px solid rgba(255,255,255,.14);
+    }
+    .tos-eyebrow{
+      font-size:.75rem; font-weight:800; text-transform:uppercase; letter-spacing:.6px;
+      color: var(--accent, #7cc9ff);
+    }
+    .tos-title{
+      margin:6px 0 0;
+      font-size: clamp(26px, 5vw, 42px);
+      line-height: 1.12;
+      font-weight: 900;
+      letter-spacing: .2px;
+      background: linear-gradient(90deg,#d6f0ff,#e5dcff);
+      -webkit-background-clip:text; background-clip:text; color: transparent;
+    }
+    .tos-sub{
+      margin:8px 0 0; opacity:.92; max-width:80ch;
+    }
+
+    /* numbered sections with counters (distinct from privacy) */
+    .legal-sections{ counter-reset: sec; margin-top: 18px; }
+    .legal-section{ margin: 18px 0 10px; }
+    .legal-heading{
+      counter-increment: sec;
+      font-size: clamp(18px, 2.6vw, 22px);
+      margin: 0 0 8px;
+      font-weight: 800; letter-spacing: .2px;
+      position: relative; padding-left: 48px;
+    }
+    .legal-heading::before{
+      content: counter(sec);
+      position: absolute; left: 0; top: 0;
+      width: 36px; height: 36px; border-radius: 10px;
+      display:flex; align-items:center; justify-content:center;
+      font-weight: 900;
+      background: rgba(123,92,255,.18);
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow: 0 6px 16px rgba(0,0,0,.25) inset;
+    }
+    .legal-text{ margin: 0 0 6px; line-height: 1.75; max-width: 90ch; }
+    .legal-list{ display:grid; gap:6px; margin: 6px 0 0 0; padding-left: 18px; }
+    .note{
+      margin: 14px 0;
+      border-left: 4px solid rgba(123,92,255,.65);
+      padding: 10px 14px;
+      background: rgba(255,255,255,.04);
+      border-radius: 10px;
+      max-width: 90ch;
+    }
+
+    /* subtle divider look */
+    .hairline{ height:1px; border:0; margin:18px 0; background: linear-gradient(90deg, transparent, rgba(148,163,184,.35), transparent); }
+
+    @media (max-width:480px){
+      :root{ --header-height:88px; }
+      header .container, header nav{ min-height:var(--header-height); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Header (identical markup to index.html) ===== -->
+  <header class="reveal">
+    <div class="container">
+      <nav>
+        <a href="index.html" class="brand logo" aria-label="IT TechFusion Solutions Home">
+          <img src="logo.jpg" alt="IT TechFusion Solutions logo" />
+          <h3>IT TechFusion Solutions</h3>
+        </a>
+
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
+        <label for="nav-toggle" class="hamburger" aria-hidden="true">
+          <span class="line"></span>
+        </label>
+
+        <div class="nav-wrap" role="navigation" aria-label="Primary">
+          <ul>
+            <li class="nav-item"><label for="nav-toggle"><a href="index.html#home">Home</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="it services.html">Services</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="training.html">Trainings</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="career.html">Career</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="about us.html">About Us</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="contact.html">Contact Us</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="meetteam.html">Meet the Team</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="privacy.html">Privacy policy</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a class="active" href="terms.html#terms">Terms and condition</a></label></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <!-- ===== /Header ===== -->
+
+  <main class="container section">
+    <!-- Hero band styled differently from privacy -->
+    <section class="tos-hero reveal">
+      <h1 class="tos-title">Terms of Service</h1>
+      <p class="tos-sub">These terms govern use of our website and participation in IT TechFusion Solutions’ professional IT services and training programs.</p>
+      <p class="muted" style="margin-top:6px;">Effective date: January 1, 2025</p>
+    </section>
+
+    <hr class="hairline">
+
+    <!-- Distinct sectioned layout -->
+    <section id="terms" class="legal-sections">
+      <article class="legal-section">
+        <h2 class="legal-heading">Agreement &amp; Precedence</h2>
+        <p class="legal-text">
+          Services are delivered under a written Proposal or Statement of Work (“SOW”) or confirmed training enrollment.
+          If there is a conflict, the order of precedence is: (1) a signed master agreement, (2) the SOW/Enrollment,
+          (3) these Terms, (4) website notices or FAQs.
+        </p>
+      </article>
+
+      <article class="legal-section">
+        <h2 class="legal-heading">Website Use</h2>
+        <p class="legal-text">You agree not to disrupt, reverse engineer, or scrape our site without written authorization.</p>
+        <ul class="legal-list">
+          <li>Site content is informational and not a substitute for a contracted engagement.</li>
+          <li>We may change or remove content at any time.</li>
+        </ul>
+      </article>
+
+      <article class="legal-section">
+        <h2 class="legal-heading">Training Registration &amp; Participation</h2>
+        <ul class="legal-list">
+          <li>Seats are confirmed upon payment or approved PO.</li>
+          <li>Learners must meet prerequisites (skills, hardware/software) listed in the course outline.</li>
+          <li>Certificates (if applicable) require meeting attendance/lab/assessment criteria.</li>
+        </ul>
+        <div class="note">Tip: Check your course’s prerequisites to ensure a smooth hands-on lab experience.</div>
+      </article>
+
+      <article class="legal-section">
+        <h2 class="legal-heading">Rescheduling, Cancellation &amp; Substitution</h2>
+        <ul class="legal-list">
+          <li>We allow date changes or learner substitutions before the stated cutoff; late changes may incur fees.</li>
+          <li>If we must reschedule, we will offer a new date or a credit. Liability is limited to amounts paid for the affected session.</li>
+        </ul>
+      </article>
+
+      <article class="legal-section">
+        <h2 class="legal-heading">Professional Services Delivery</h2>
+        <ul class="legal-list">
+          <li>Client provides timely access to environments, data (where applicable), and decision-makers.</li>
+          <li>Fixed-price work maps to agreed scope; T&amp;M is billed for actual effort.</li>
+          <li>Scope/timeline changes require a written change order and may affect fees/schedule.</li>
+        </ul>
+      </article>
+
+      <article class="legal-section">
+        <h2 class="legal-heading">Fees, Invoicing &amp; Taxes</h2>
+        <ul class="legal-list">
+          <li>Fees and milestones are defined in the SOW/Enrollment; invoices are due as stated.</li>
+          <li>Late balances may incur interest/administrative charges where permitted by law.</li>
+          <li>Fees exclude taxes; provide a valid exemption if applicable.</li>
+        </ul>
+      </article>
+
+      <article class="legal-section">
+        <h2 class="legal-heading">Courseware, Code &amp; License</h2>
+        <ul class="legal-list">
+          <li>Training materials are licensed to the individual learner for personal educational use only.</li>
+          <li>Redistribution or commercial reuse without written consent is prohibited.</li>
+          <li>Sample code/playbooks may include third-party open-source components under their respective licenses.</li>
+        </ul>
+      </article>
+
+      <article class="legal-section">
+        <h2 class="legal-heading">Intellectual Property</h2>
+        <p class="legal-text">
+          Each party retains ownership of its pre-existing IP. Project-specific rights are defined in the SOW.
+          Unless otherwise stated, we retain background IP and grant you a non-exclusive internal license to use deliverables.
+        </p>
+      </article>
+
+      <article class="legal-section">
+        <h2 class="legal-heading">Confidentiality</h2>
+        <p class="legal-text">
+          Non-public information disclosed by either party will be protected with reasonable care and used only for the engagement.
+          Exceptions apply to information that is public, independently developed, or rightfully obtained from a third party.
+        </p>
+      </article>
+
+      <article class="legal-section">
+        <h2 class="legal-heading">Data Protection</h2>
+        <p class="legal-text">
+          Personal data is handled in line with our <a href="privacy.html">Privacy Policy</a>. If we process personal data on your behalf,
+          a data processing addendum may apply and will control for that processing.
+        </p>
+      </article>
+
+      <article class="legal-section">
+        <h2 class="legal-heading">Acceptable Use &amp; Security</h2>
+        <ul class="legal-list">
+          <li>No unlawful or harmful activity (e.g., malware, phishing, unauthorized scanning).</li>
+          <li>Destructive testing in labs requires explicit written approval.</li>
+          <li>You are responsible for endpoint security when accessing our portals or lab systems.</li>
+        </ul>
+      </article>
+
+      <article class="legal-section">
+        <h2 class="legal-heading">Warranties &amp; Disclaimers</h2>
+        <ul class="legal-list">
+          <li>We perform Services with reasonable skill and care consistent with industry practice.</li>
+          <li>Except as stated, Services and site are provided “as is” without implied warranties.</li>
+          <li>No guarantee of exam outcomes or universal error-free operation in all environments.</li>
+        </ul>
+      </article>
+
+      <article class="legal-section">
+        <h2 class="legal-heading">Limitation of Liability</h2>
+        <p class="legal-text">
+          To the fullest extent permitted by law, neither party is liable for indirect, incidental, special, consequential,
+          or punitive damages, or for lost profits, revenue, data, or goodwill. Except for payment obligations and misuse of IP/materials,
+          each party’s aggregate liability related to the Services is capped at fees paid or payable for the specific Services
+          during the six (6) months prior to the event.
+        </p>
+      </article>
+
+      <article class="legal-section">
+        <h2 class="legal-heading">Indemnity</h2>
+        <p class="legal-text">
+          You will indemnify us against third-party claims arising from your unlawful use of the Services or breach of these Terms.
+          We will indemnify you for third-party claims that our deliverables (as provided and used per the SOW) infringe IP rights,
+          subject to standard exclusions.
+        </p>
+      </article>
+
+      <article class="legal-section">
+        <h2 class="legal-heading">Third-Party Platforms</h2>
+        <p class="legal-text">
+          Our solutions may integrate cloud, analytics, or LMS platforms. Your use of those platforms is governed by their
+          own terms and privacy policies; we are not responsible for third-party outages or changes.
+        </p>
+      </article>
+
+      <article class="legal-section">
+        <h2 class="legal-heading">Term, Suspension &amp; Termination</h2>
+        <ul class="legal-list">
+          <li>These Terms apply while you use the site or while an engagement is active.</li>
+          <li>Either party may terminate for material breach not cured within the stated cure period.</li>
+          <li>Upon termination, you will pay for Services delivered to the effective date; provisions that naturally survive will continue.</li>
+        </ul>
+      </article>
+
+      <article class="legal-section">
+        <h2 class="legal-heading">Force Majeure</h2>
+        <p class="legal-text">
+          Neither party is liable for delays or failures caused by events beyond reasonable control (e.g., natural disasters,
+          strikes, major internet outages, war, government actions), provided reasonable mitigation efforts are taken.
+        </p>
+      </article>
+
+      <article class="legal-section">
+        <h2 class="legal-heading">Publicity &amp; Feedback</h2>
+        <p class="legal-text">
+          With consent, we may reference your name and logo in client lists or case studies. Feedback may be used to improve
+          our Services without obligation.
+        </p>
+      </article>
+
+      <article class="legal-section">
+        <h2 class="legal-heading">Governing Law &amp; Disputes</h2>
+        <p class="legal-text">
+          Unless otherwise agreed in writing, these Terms are governed by the laws applicable to our contracting entity.
+          Parties will first seek good-faith resolution; if unresolved, venue lies with the competent courts of that jurisdiction.
+        </p>
+      </article>
+
+      <article class="legal-section">
+        <h2 class="legal-heading">Changes to These Terms</h2>
+        <p class="legal-text">
+          We may update these Terms periodically. The effective date above shows the latest revision. Continued use after
+          updates constitutes acceptance.
+        </p>
+      </article>
+
+      <article class="legal-section">
+        <h2 class="legal-heading">Contact</h2>
+        <p class="legal-text">Questions about these Terms? <a href="contact.html">Contact our team</a>.</p>
+      </article>
+
+      <div class="cta-row" style="margin-top:16px;">
+        <a class="btn" href="contact.html">Questions? Contact Us</a>
+        <a class="btn secondary" href="index.html#terms">Back to Overview</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:32px; align-items:start;">
+      <div>
+        <h3>IT TechFusion Solutions</h3>
+        <p>Empowering businesses &amp; individuals with cutting-edge IT services and professional trainings.</p>
+        <p>&copy; 2025 IT TechFusion Solutions. All rights reserved.</p>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <ul role="list" style="list-style:none; padding:0; margin:0;">
+          <li><a href="it services.html">Services</a></li>
+          <li><a href="training.html">Trainings</a></li>
+          <li><a href="career.html">Career</a></li>
+          <li><a href="about us.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html#terms">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="https://twitter.com" target="_blank" aria-label="X (Twitter)">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1227" width="16" height="16" fill="currentColor"><path d="M713.6 521.7 1160 0H1065.5L667.7 450.9 357.3 0H0l468.3 682.2L0 1226.9h94.5l418.2-481.2 331 481.2H1200L713.6 521.7zM572.5 682.6 514.3 599 130 79h179.7l307.2 431.3 58.2 83.6 414.6 581.5h-179.6L572.5 682.6z"/></svg>
+          </a>
+          <a href="https://youtube.com" target="_blank" aria-label="YouTube">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" width="16" height="16" fill="currentColor"><path d="M549.7 124.1c-6.3-23.7-24.9-42.3-48.6-48.6C465.1 64 288 64 288 64S110.9 64 74.9 75.5c-23.7 6.3-42.3 24.9-48.6 48.6C16 160.1 16 256 16 256s0 95.9-10.3 131.9c6.3 23.7 24.9 42.3 48.6 48.6C110.9 448 288 448 288 448s177.1 0 213.1-11.5c23.7-6.3 42.3-24.9 48.6-48.6C560 351.9 560 256 560 256s0-95.9-10.3-131.9zM232 336V176l142.4 80-142.4 80z"/></svg>
+          </a>
+          <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="7" y1="10" x2="7" y2="17"/><line x1="7" y1="7" x2="7" y2="7"/><path d="M11 17v-4a3 3 0 0 1 6 0v4"/></svg>
+          </a>
+          <a href="https://instagram.com" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          </a>
+          <a href="https://discord.com" target="_blank" aria-label="Discord">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7c2-1 3-1 5-1s3 0 5 1"/><path d="M6 18c0-2 1-4 2-5"/><path d="M18 18c0-2-1-4-2-5"/><circle cx="9.5" cy="12" r="1"/><circle cx="14.5" cy="12" r="1"/><path d="M4 8c0 6 4 9 8 9s8-3 8-9"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Close mobile drawer on click -->
+  <script>
+    document.querySelectorAll('.nav-wrap a').forEach(a=>{
+      a.addEventListener('click',()=> {
+        const t=document.getElementById('nav-toggle');
+        if(t && t.checked) t.checked=false;
+      });
+    });
+  </script>
+
+  <!-- Active underline logic -->
+  <script>
+    function normPath(p){
+      if(!p) return '/';
+      let x = p.toLowerCase().replace(/\/+$/,'');
+      if (x.endsWith('/index.html')) x = x.slice(0, -('/index.html'.length)) || '/';
+      return x || '/';
+    }
+    function setActiveNav(){
+      const here = new URL(window.location.href);
+      const herePath = normPath(here.pathname);
+      const hereHash = here.hash || '';
+
+      const defaultHashMap = {
+        '/': '#home',
+        '/index.html': '#home',
+        '/privacy.html': '#privacy',
+        '/terms.html': '#terms'
+      };
+
+      document.querySelectorAll('header .nav-wrap a').forEach(link=>{
+        link.classList.remove('active');
+        const u = new URL(link.href, window.location.origin);
+        const linkPath = normPath(u.pathname);
+        const linkHash = u.hash || '';
+
+        const sameFile = linkPath === herePath;
+        const bothNoHash = !linkHash && !hereHash;
+        const bothHome = (linkHash==='#home' || !linkHash) && (hereHash==='#home' || !hereHash);
+        const defaultForPage = !hereHash && linkHash && linkHash === (defaultHashMap[herePath] || '');
+
+        if (sameFile && (bothNoHash || bothHome || (linkHash && linkHash === hereHash) || defaultForPage)) {
+          link.classList.add('active');
+        }
+      });
+    }
+    window.addEventListener('DOMContentLoaded', setActiveNav);
+    window.addEventListener('hashchange', setActiveNav);
+  </script>
+
+  <!-- Legacy fallback -->
+  <script>
+    (function () {
+      var here = decodeURIComponent(location.pathname.split('/').pop() || 'index.html').toLowerCase();
+      document.querySelectorAll('.nav-wrap a').forEach(function (a) {
+        var href = a.getAttribute('href') || '';
+        var file = decodeURIComponent(href.split('#')[0] || '').toLowerCase();
+        if (!file) return;
+        if (file === here) a.classList.add('active'); else a.classList.remove('active');
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IT TechFusion — Trainings</title>
+  <link rel="stylesheet" href="style.css"/>
+
+  <!-- Page-specific styles kept; header/hero guards added to mirror index.html -->
+  <style>
+    /* === Your existing page tweaks === */
+    @media (max-width: 900px) {
+      #register .actions { justify-content: center !important; }
+    }
+    /* Remove scrollbar from features block */
+    #features-highlighted,
+    #features-highlighted .container,
+    #features-highlighted .feature-deck {
+      overflow: visible !important;
+      height: auto !important;
+      max-height: none !important;
+    }
+    #features-highlighted .feature-deck {
+      -ms-overflow-style: none; scrollbar-width: none;
+    }
+    #features-highlighted .feature-deck::-webkit-scrollbar { display: none !important; width: 0; height: 0; }
+
+    /* Courses grid */
+    #courses-offer .courses-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px;
+    }
+    @media (max-width: 1100px) { #courses-offer .courses-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 640px)  { #courses-offer .courses-grid { grid-template-columns: 1fr; } }
+    .course-card {
+      background: rgba(255,255,255,0.06); border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(0,0,0,.25); display: flex; flex-direction: column; overflow: hidden; min-height: 100%;
+    }
+    .course-media { width: 100%; aspect-ratio: 16 / 6; overflow: hidden; background: #0f172a; }
+    .course-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .course-body { display: flex; flex-direction: column; gap: 8px; padding: 16px; min-height: 180px; box-sizing: border-box; }
+    .course-title { margin: 0; font-size: 1.12rem; line-height: 1.2; }
+    .course-duration { margin: 0; font-size: .95rem; opacity: .9; }
+    .course-text { margin: 4px 0 0; font-size: .95rem; color: #b7c0d1; }
+
+    /* === Header/hero tuning from index.html (anti-overlap) === */
+    :root{
+      --logo-size: 48px;          /* keep logo modest */
+      --header-height: 96px;      /* header height (also used to offset main) */
+    }
+    header{ margin:0 !important; padding:0 !important; }
+    header .container{
+      margin:0 auto;
+      padding-left:0 !important; padding-right:0 !important;
+      padding-top:0 !important; padding-bottom:0 !important;
+      min-height:var(--header-height); display:block;
+    }
+    header nav{
+      padding:0 !important;
+      min-height:var(--header-height);
+    }
+    /* hard placement so nothing overlaps */
+    header nav > a.brand.logo{ grid-column:1; grid-row:1; }
+    header nav > .nav-wrap{ grid-column:3; grid-row:1; }
+    header nav > #nav-toggle,
+    header nav > .hamburger{ grid-column:3; grid-row:1; }
+
+    header .brand.logo{
+      margin:0 !important; padding:0 !important; align-items:center;
+      max-width:clamp(200px, 36vw, 360px);
+      overflow:hidden; flex-shrink:1; position:relative; z-index:1;
+      display:flex; gap:12px; text-decoration:none;
+    }
+    header .brand.logo img{
+      display:block; height:var(--logo-size); width:var(--logo-size);
+      object-fit:contain; border-radius:6px; flex:0 0 auto;
+    }
+    header .brand.logo h3{
+      margin:0 !important; padding:0 !important; line-height:1;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+      font-size:clamp(1rem, 1.25vw, 1.125rem); font-weight:700;
+    }
+    header .nav-wrap{ justify-self:end; position:relative; z-index:2; }
+    header .nav-wrap a{ font-size:clamp(1rem, 1.2vw, 1.15rem); white-space:nowrap; }
+
+    /* Offset main content for sticky header */
+    main{ padding-top:var(--header-height); }
+
+    /* Mobile tidy */
+    @media (max-width: 480px){
+      :root{ --header-height: 88px; }
+      header .container, header nav{ min-height:var(--header-height); }
+      main{ padding-top:var(--header-height); }
+    }
+  </style>
+  <!-- Preload one image -->
+  <link rel="preload" as="image" href="assets/img/trainings/cybersecurity-1600.webp" imagesrcset="assets/img/trainings/cybersecurity-1600.webp 1600w, assets/img/trainings/cybersecurity-1600.jpg 1600w" imagesizes="(max-width: 1100px) 100vw, 33vw">
+</head>
+<body>
+
+  <!-- ================= Header / Navigation (identical to index.html) ================= -->
+  <header class="reveal">
+    <div class="container">
+      <!-- Use grid so the brand stays at top-left and the nav never overlaps it -->
+      <nav style="display:grid; grid-template-columns:auto 1fr auto; align-items:center; column-gap:44px;">
+        <!-- Brand -->
+        <a href="index.html" class="brand logo" aria-label="IT TechFusion Solutions Home">
+          <img src="logo.jpg" alt="IT TechFusion Solutions logo" />
+          <h3>IT TechFusion Solutions</h3>
+        </a>
+
+        <!-- Mobile toggle -->
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
+        <label for="nav-toggle" class="hamburger" aria-hidden="true">
+          <span class="line"></span>
+        </label>
+
+        <!-- Primary Menu -->
+        <div class="nav-wrap" role="navigation" aria-label="Primary">
+          <ul>
+            <li class="nav-item"><label for="nav-toggle"><a class="active" href="index.html#home">Home</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="it services.html">Services</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="training.html">Trainings</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="career.html">Career</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="about us.html">About Us</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="contact.html">Contact Us</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="meetteam.html">Meet the Team</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="privacy.html">Privacy policy</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="terms.html">Terms and condition</a></label></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="reveal">
+        <div class="eyebrow">Elevate Your Skills</div>
+        <h1 class="tagline">Real-world IT trainings led by experts.</h1>
+        <p class="muted" style="max-width:60ch">
+          Mentor-guided programs with hands-on labs, modern stacks, and outcome-driven learning paths.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============== Courses We Offer (with fast, local images) ============== -->
+    <section id="courses-offer" class="section">
+      <div class="container">
+        <h2><span class="accent">Training Courses We Offer</span></h2>
+
+        <div class="courses-grid">
+          <!-- Cyber Security -->
+          <article class="course-card">
+            <div class="course-media">
+              <picture>
+                <source type="image/webp" srcset="assets/img/trainings/cybersecurity-1600.webp" />
+                <img
+                  src="assets/img/trainings/cybersecurity-1600.jpg"
+                  alt="Cybersecurity: SOC dashboard, shield lock, data protection"
+                  width="1600" height="600"
+                  loading="lazy" decoding="async" fetchpriority="low">
+              </picture>
+            </div>
+            <div class="course-body">
+              <h3 class="course-title">Cyber Security </h3>
+              <p class="course-duration">Duration: 10 weeks</p>
+              <p class="course-text">Threat modeling, SOC operations, SIEM, incident response, hardening, and hands-on blue-team labs.</p>
+            </div>
+          </article>
+
+          <!-- AI & Machine Learning -->
+          <article class="course-card">
+            <div class="course-media">
+              <picture>
+                <source type="image/webp" srcset="assets/img/trainings/ai-ml-1600.webp" />
+                <img
+                  src="assets/img/trainings/ai-ml-1600.jpg"
+                  alt="AI & Machine Learning: neural network circuits and model nodes"
+                  width="1600" height="600"
+                  loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="course-body">
+              <h3 class="course-title">AI &amp; Machine Learning</h3>
+              <p class="course-duration">Duration: 12 weeks</p>
+              <p class="course-text">Python ML, model training &amp; evaluation, MLOps, LLM integration, and deployment to production.</p>
+            </div>
+          </article>
+
+          <!-- Software Development -->
+          <article class="course-card">
+            <div class="course-media">
+              <picture>
+                <source type="image/webp" srcset="assets/img/trainings/software-dev-1600.webp" />
+                <img
+                  src="assets/img/trainings/software-dev-1600.jpg"
+                  alt="Software Development: clean code editor and tests running"
+                  width="1600" height="600"
+                  loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="course-body">
+              <h3 class="course-title">Software Development</h3>
+              <p class="course-duration">Duration: 10 weeks</p>
+              <p class="course-text">Clean architecture, APIs, testing, Git workflows, CI/CD, and maintainable coding practices.</p>
+            </div>
+          </article>
+
+          <!-- Full Stack Web Development -->
+          <article class="course-card">
+            <div class="course-media">
+              <picture>
+                <source type="image/webp" srcset="assets/img/trainings/fullstack-web-1600.webp" />
+                <img
+                  src="assets/img/trainings/fullstack-web-1600.jpg"
+                  alt="Full Stack: UI building on laptop with backend terminal"
+                  width="1600" height="600"
+                  loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="course-body">
+              <h3 class="course-title">Full Stack Web Development</h3>
+              <p class="course-duration">Duration: 14 weeks</p>
+              <p class="course-text">Frontend fundamentals, modern frameworks, backend services, databases, auth, and deployment.</p>
+            </div>
+          </article>
+
+          <!-- Digital Marketing -->
+          <article class="course-card">
+            <div class="course-media">
+              <picture>
+                <source type="image/webp" srcset="assets/img/trainings/digital-marketing-1600.webp" />
+                <img
+                  src="assets/img/trainings/digital-marketing-1600.jpg"
+                  alt="Digital Marketing: analytics dashboard, charts, KPIs"
+                  width="1600" height="600"
+                  loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="course-body">
+              <h3 class="course-title">Digital Marketing</h3>
+              <p class="course-duration">Duration: 8 weeks</p>
+              <p class="course-text">SEO, PPC, analytics, content strategy, social campaigns, and conversion optimization.</p>
+            </div>
+          </article>
+
+          <!-- Graphic Designing -->
+          <article class="course-card">
+            <div class="course-media">
+              <picture>
+                <source type="image/webp" srcset="assets/img/trainings/graphic-design-1600.webp" />
+                <img
+                  src="assets/img/trainings/graphic-design-1600.jpg"
+                  alt="Graphic Design: layout sketches, color swatches, pen tablet"
+                  width="1600" height="600"
+                  loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="course-body">
+              <h3 class="course-title">Graphic Designing</h3>
+              <p class="course-duration">Duration: 8 weeks</p>
+              <p class="course-text">Brand systems, typography, color, layout, accessibility, and production-ready assets.</p>
+            </div>
+          </article>
+
+          <!-- Network & Infrastructure -->
+          <article class="course-card">
+            <div class="course-media">
+              <picture>
+                <source type="image/webp" srcset="assets/img/trainings/network-infra-1600.webp" />
+                <img
+                  src="assets/img/trainings/network-infra-1600.jpg"
+                  alt="Network & Infrastructure: server racks, switches, tidy cabling"
+                  width="1600" height="600"
+                  loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <div class="course-body">
+              <h3 class="course-title">Networking &amp; CCNA</h3>
+              <p class="course-duration">Duration: 10 weeks</p>
+              <p class="course-text">Routing &amp; switching, firewalls, VPNs, cloud networking, monitoring, and HA architectures.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================== Register for the Course =================== -->
+    <section id="register" class="section" aria-labelledby="register-title" style="margin-top:0;">
+      <div class="reveal">
+        <div class="card floaty" style="padding:24px;">
+          <h2 id="register-title" class="tagline" style="margin:0 0 8px;">Course Registration Form</h2>
+          <p class="muted" style="margin:0 0 18px; max-width:65ch;">
+            Fill out the form to register for a training program. Existing users can sign in to view detailed course content.
+          </p>
+
+          <form action="register.php" method="post" style="display:grid; gap:14px;" aria-describedby="register-help">
+            <div id="register-help" class="sr-only" style="position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;">
+              All fields marked with * are required.
+            </div>
+
+            <div style="display:grid; gap:6px;">
+              <label for="full_name">Full Name *</label>
+              <input id="full_name" name="full_name" type="text" required
+                     placeholder="Enter your full name"
+                     style="padding:12px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.06); color:inherit;"/>
+            </div>
+
+            <div style="display:grid; gap:6px;">
+              <label for="email">Email *</label>
+              <input id="email" name="email" type="email" required
+                     placeholder="you@example.com"
+                     style="padding:12px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.06); color:inherit;"/>
+            </div>
+
+            <div style="display:grid; gap:6px;">
+              <label for="phone">Mobile / Contact No. *</label>
+              <input id="phone" name="phone" type="tel" required
+                     placeholder="+92XXXXXXXXXX"
+                     pattern="^\+?\d[\d\s\-]{7,}$"
+                     title="Enter a valid phone number (e.g., +923001234567)"
+                     style="padding:12px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.06); color:inherit;"/>
+            </div>
+
+            <div style="display:grid; gap:6px;">
+              <label for="program">Select Training Program *</label>
+              <select id="program" name="program" required
+                      style="padding:12px 14px; border-radius:10px; border:1px solid rgba(148,163,184,.35); background:#0f172a; color:#e9eef7;">
+                <option value="" disabled selected>Choose a program</option>
+                <option>Cyber Security Services</option>
+                <option>AI &amp; Machine Learning</option>
+                <option>Software Development</option>
+                <option>Full Stack Web Development</option>
+                <option>Digital Marketing</option>
+                <option>Graphic Designing</option>
+                <option>Network &amp; Infrastructure</option>
+              </select>
+            </div>
+
+            <div class="actions" style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:6px;">
+              <button type="submit" class="btn"
+                      style="cursor:pointer; display:inline-flex; align-items:center; justify-content:center; width:220px; height:48px; padding:0 18px; box-sizing:border-box; border:1px solid rgba(255,255,255,0.2); border-radius:10px;">
+                Register
+              </button>
+              <a href="signin.php" class="btn secondary"
+                 style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center; width:220px; height:48px; padding:0 18px; box-sizing:border-box; border:1px solid rgba(255,255,255,0.2); border-radius:10px;">
+                Sign in
+              </a>
+            </div>
+
+            <p class="muted" style="font-size:.9rem; margin-top:6px;">
+              By registering, you agree to our <a href="index.html#terms">Terms</a> and <a href="index.html#privacy">Privacy Policy</a>.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== KPI Card ============== -->
+    <section class="section" id="training-kpis">
+      <div class="reveal">
+        <div class="card floaty">
+          <p class="muted">Practical, mentor-guided sessions with hands-on labs.</p>
+          <div class="kpis" style="margin-top:14px">
+            <div class="kpi"><h3>50+</h3><p>Courses</p></div>
+            <div class="kpi"><h3>200+</h3><p>Workshops</p></div>
+            <div class="kpi"><h3>1000+</h3><p>Learners</p></div>
+            <div class="kpi"><h3>4.9/5</h3><p>Avg. Rating</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- (1) close mobile menu on link click; (2) mark active nav for the current view -->
+    <script>
+      // Close the mobile drawer when a link is clicked
+      document.querySelectorAll('.nav-wrap a').forEach(a=>{
+        a.addEventListener('click',()=> {
+          const t=document.getElementById('nav-toggle');
+          if(t && t.checked) t.checked=false;
+        });
+      });
+
+      // Active-state logic (same approach as index.html)
+      function normPath(p){
+        if(!p) return '/';
+        let x = p.toLowerCase().replace(/\/+$/,'');
+        if (x.endsWith('/index.html')) x = x.slice(0, -('/index.html'.length)) || '/';
+        return x || '/';
+      }
+      function setActiveNav(){
+        const here = new URL(window.location.href);
+        const herePath = normPath(here.pathname);
+        const hereHash = here.hash || '';
+
+        const defaultHashMap = {
+          '/': '#home',
+          '/index.html': '#home',
+          '/privacy.html': '#privacy',
+          '/terms.html': '#terms'
+        };
+
+        document.querySelectorAll('header .nav-wrap a').forEach(link=>{
+          link.classList.remove('active');
+          const u = new URL(link.href, window.location.origin);
+          const linkPath = normPath(u.pathname);
+          const linkHash = u.hash || '';
+
+          const sameFile = linkPath === herePath;
+          const bothNoHash = !linkHash && !hereHash;
+          const bothHome = (linkHash==='#home' || !linkHash) && (hereHash==='#home' || !hereHash);
+          const defaultForPage = !hereHash && linkHash && linkHash === (defaultHashMap[herePath] || '');
+
+          if (sameFile && (bothNoHash || bothHome || (linkHash && linkHash === hereHash) || defaultForPage)) {
+            link.classList.add('active');
+          }
+        });
+      }
+      window.addEventListener('DOMContentLoaded', setActiveNav);
+      window.addEventListener('hashchange', setActiveNav);
+    </script>
+
+    <!-- Fallback robust highlighter -->
+    <script>
+      (function () {
+        var here = decodeURIComponent(location.pathname.split('/').pop() || 'index.html').toLowerCase();
+        document.querySelectorAll('.nav-wrap a').forEach(function (a) {
+          var href = a.getAttribute('href') || '';
+          var file = decodeURIComponent(href.split('#')[0] || '').toLowerCase();
+          if (!file) return;
+          if (file === here) a.classList.add('active'); else a.classList.remove('active');
+        });
+      })();
+    </script>
+
+  </main>
+
+  <!-- Footer (unchanged) -->
+  <footer>
+    <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 32px; align-items: start;">
+      <div>
+        <h3>IT Tech Fusion Solutions</h3>
+        <p>Empowering businesses & individuals with cutting-edge IT services and professional trainings.</p>
+        <p>&copy; 2025 IT Tech Fusion Solutions. All rights reserved.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul role="list" style="list-style:none; padding:0; margin:0;">
+          <li><a href="it services.html">Services</a></li>
+          <li><a href="training.html">Trainings</a></li>
+          <li><a href="career.html">Career</a></li>
+          <li><a href="about us.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="index.html#privacy">Privacy Policy</a></li>
+          <li><a href="index.html#terms">Terms & Conditions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="https://twitter.com" target="_blank" aria-label="X (Twitter)">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1227" width="16" height="16" fill="currentColor"><path d="M713.6 521.7 1160 0H1065.5L667.7 450.9 357.3 0H0l468.3 682.2L0 1226.9h94.5l418.2-481.2 331 481.2H1200L713.6 521.7zM572.5 682.6 514.3 599 130 79h179.7l307.2 431.3 58.2 83.6 414.6 581.5h-179.6L572.5 682.6z"/></svg>
+          </a>
+          <a href="https://youtube.com" target="_blank" aria-label="YouTube">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" width="16" height="16" fill="currentColor"><path d="M549.7 124.1c-6.3-23.7-24.9-42.3-48.6-48.6C465.1 64 288 64 288 64S110.9 64 74.9 75.5c-23.7 6.3-42.3 24.9-48.6 48.6C16 160.1 16 256 16 256s0 95.9-10.3 131.9c6.3 23.7 24.9 42.3 48.6 48.6C110.9 448 288 448 288 448s177.1 0 213.1-11.5c23.7-6.3 42.3-24.9 48.6-48.6C560 351.9 560 256 560 256s0-95.9-10.3-131.9zM232 336V176l142.4 80-142.4 80z"/></svg>
+          </a>
+          <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="7" y1="10" x2="7" y2="17"/><line x1="7" y1="7" x2="7" y2="7"/><path d="M11 17v-4a3 3 0 0 1 6 0v4"/></svg>
+          </a>
+          <a href="https://instagram.com" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          </a>
+          <a href="https://discord.com" target="_blank" aria-label="Discord">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7c2-1 3-1 5-1s3 0 5 1"/><path d="M6 18c0-2 1-4 2-5"/><path d="M18 18c0-2-1-4-2-5"/><circle cx="9.5" cy="12" r="1"/><circle cx="14.5" cy="12" r="1"/><path d="M4 8c0 6 4 9 8 9s8-3 8-9"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

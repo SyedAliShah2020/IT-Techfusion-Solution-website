@@ -1,0 +1,349 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — IT TechFusion Solutions</title>
+  <meta name="description" content="Read the Privacy Policy of IT TechFusion Solutions for our IT services and professional trainings." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="logo.jpg">
+
+  <!-- Header layout helpers copied from index.html to ensure identical rendering -->
+  <style>
+    :root{
+      --logo-size: 48px;
+      --header-height: 96px;
+    }
+
+    /* Match index.html exactly: no header padding, container neutral, grid controlled by stylesheet */
+    header{ margin:0 !important; padding:0 !important; }
+    header .container{
+      margin:0 auto;
+      padding-left:0 !important;
+      padding-right:0 !important;
+      padding-top:0 !important;
+      padding-bottom:0 !important;
+      min-height:var(--header-height);
+      display:block;
+    }
+    header nav{
+      /* let style.css manage grid/flex; keep min-height & zero padding like index */
+      padding:0 !important;
+      min-height:var(--header-height);
+    }
+
+    /* Explicit grid placement to keep items in their lanes (from index.html) */
+    header nav > a.brand.logo{ grid-column:1; grid-row:1; }
+    header nav > .nav-wrap{ grid-column:3; grid-row:1; }
+    header nav > #nav-toggle,
+    header nav > .hamburger{ grid-column:3; grid-row:1; }
+
+    /* Brand (same sizing as index page-local) */
+    header .brand.logo{
+      margin:0 !important;
+      padding:0 !important;
+      align-items:center;
+      overflow:hidden;
+      flex-shrink:1;
+      position:relative; z-index:1;
+      display:flex;
+      gap:10px;
+      text-decoration:none;
+    }
+    header .brand.logo img{
+      display:block;
+      margin:0 !important;
+      padding:0 !important;
+      height:var(--logo-size);
+      width:var(--logo-size);
+      object-fit:contain;
+      border-radius:6px;
+      flex:0 0 auto;
+    }
+    header .brand.logo h3{
+      margin:0 !important;
+      padding:0 !important;
+      line-height:1;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      font-size:clamp(1rem, 1.25vw, 1.125rem);
+      font-weight:700;
+    }
+
+    /* Ensure main content clears sticky header height like index */
+    main{ padding-top:var(--header-height); }
+
+    /* Mobile tweaks (match index behavior) */
+    @media (max-width: 480px){
+      :root{ --header-height: 88px; }
+      header .container, header nav{ min-height:var(--header-height); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Header (exact same structure as index.html) ===== -->
+  <header class="reveal">
+    <div class="container">
+      <nav>
+        <!-- Brand (identical tag order & classes) -->
+        <a href="index.html" class="brand logo" aria-label="IT TechFusion Solutions Home">
+          <img src="logo.jpg" alt="IT TechFusion Solutions logo" />
+          <h3>IT TechFusion Solutions</h3>
+        </a>
+
+        <!-- Mobile toggle -->
+        <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
+        <label for="nav-toggle" class="hamburger" aria-hidden="true">
+          <span class="line"></span>
+        </label>
+
+        <!-- Primary menu -->
+        <div class="nav-wrap" role="navigation" aria-label="Primary">
+          <ul>
+            <li class="nav-item"><label for="nav-toggle"><a href="index.html#home">Home</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="it services.html">Services</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="training.html">Trainings</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="career.html">Career</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="about us.html">About Us</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="contact.html">Contact Us</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="meetteam.html">Meet the Team</a></label></li>
+            <!-- UPDATED: Terms now goes to the standalone page -->
+            <li class="nav-item"><label for="nav-toggle"><a class="active" href="privacy.html">Privacy policy</a></label></li>
+            <li class="nav-item"><label for="nav-toggle"><a href="terms.html">Terms and condition</a></label></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <!-- ===== /Header ===== -->
+
+  <main class="container section">
+    <section id="privacy" class="reveal">
+      <h1>Privacy Policy</h1>
+      <p class="muted" style="max-width:80ch;">Effective date: January 1, 2025</p>
+
+      <!-- Professional, card-less content (kept as you provided) -->
+      <p>
+        IT TechFusion Solutions (“<strong>we</strong>”, “<strong>us</strong>”, “<strong>our</strong>”) is committed to protecting your privacy.
+        This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you interact with our website,
+        enroll in our trainings, or use our professional IT services.
+      </p>
+
+      <h2>Scope</h2>
+      <p>
+        This Policy applies to information processed through our website and any related services and trainings we provide.
+        Additional terms may apply to specific engagements; where there is a conflict, the engagement terms prevail.
+      </p>
+
+      <h2>Information We Collect</h2>
+      <ul class="inline" style="display:grid; gap:6px; grid-auto-rows:min-content;">
+        <li><strong>Contact &amp; Identity Data:</strong> name, email, phone number, organization, job title.</li>
+        <li><strong>Training &amp; Enrollment Data:</strong> selected programs, attendance, assessments, certification status.</li>
+        <li><strong>Service Engagement Data:</strong> project requirements, support requests, statements of work, feedback.</li>
+        <li><strong>Technical Data:</strong> IP address, device and browser type, pages viewed, and approximate location (via your IP), collected via cookies or similar technologies.</li>
+        <li><strong>Communications:</strong> messages sent via forms, email, or chat, including any attachments you provide.</li>
+      </ul>
+
+      <h2>How We Use Your Information</h2>
+      <ul class="inline" style="display:grid; gap:6px; grid-auto-rows:min-content;">
+        <li>Provide, operate, and improve our <a href="it services.html">IT services</a> and <a href="training.html">trainings</a>.</li>
+        <li>Register you for courses, manage schedules, labs, certifications, and learner portals.</li>
+        <li>Respond to inquiries, provide quotes, proposals, and technical support.</li>
+        <li>Personalize content (e.g., recommended courses) and improve user experience.</li>
+        <li>Monitor security, prevent fraud, and enforce our <a href="terms.html">Terms &amp; Conditions</a>.</li>
+        <li>Comply with legal obligations and maintain business records.</li>
+      </ul>
+
+      <h2>Legal Bases (where applicable)</h2>
+      <ul class="inline" style="display:grid; gap:6px; grid-auto-rows:min-content;">
+        <li><strong>Contract:</strong> processing necessary to deliver services or trainings you request.</li>
+        <li><strong>Legitimate Interests:</strong> to secure our services, enhance quality, and communicate relevant updates.</li>
+        <li><strong>Consent:</strong> where required (e.g., certain marketing or cookies); you may withdraw consent at any time.</li>
+        <li><strong>Legal Obligation:</strong> to comply with applicable laws and regulations.</li>
+      </ul>
+
+      <h2>Cookies &amp; Similar Technologies</h2>
+      <p>
+        We may use essential, performance, and analytics cookies to operate our website and understand usage. You can control cookies
+        through your browser settings. Some features may not function properly if certain cookies are disabled.
+      </p>
+
+      <h2>Data Retention</h2>
+      <p>
+        We retain personal data only for as long as necessary to fulfill the purposes outlined in this Policy, including legal,
+        accounting, or reporting requirements. Retention periods vary depending on the nature of the data and our contractual
+        and legal obligations.
+      </p>
+
+      <h2>Sharing &amp; Disclosures</h2>
+      <p>
+        We do not sell your personal information. We may share data with:
+      </p>
+      <ul class="inline" style="display:grid; gap:6px; grid-auto-rows:min-content;">
+        <li><strong>Service Providers/Processors:</strong> hosting, analytics, email delivery, LMS platforms, and customer support tools under appropriate contracts.</li>
+        <li><strong>Professional Advisors:</strong> auditors, accountants, legal counsel, as necessary.</li>
+        <li><strong>Business Transfers:</strong> in connection with mergers, acquisitions, or asset sales, subject to safeguards.</li>
+        <li><strong>Legal Requirements:</strong> to comply with law, enforce our terms, or protect rights, property, or safety.</li>
+      </ul>
+
+      <h2>International Transfers</h2>
+      <p>
+        If personal data is transferred across borders, we implement appropriate safeguards (such as contractual clauses)
+        to protect your information consistent with applicable laws.
+      </p>
+
+      <h2>Security</h2>
+      <p>
+        We apply administrative, technical, and organizational measures designed to protect personal information against
+        unauthorized access, alteration, disclosure, or destruction. No online system can be 100% secure; please use strong,
+        unique passwords and protect your account credentials.
+      </p>
+
+      <h2>Your Rights</h2>
+      <p>
+        Depending on your location, you may have rights to access, correct, update, delete, or restrict the processing of your
+        personal data, and to object to certain processing or request data portability. To exercise these rights, contact us below.
+        We will respond in accordance with applicable law.
+      </p>
+
+      <h2>Children’s Privacy</h2>
+      <p>
+        Our services and trainings are intended for adults and professionals. We do not knowingly collect personal information
+        from children. If you believe a child has provided us data, please contact us so we can take appropriate action.
+      </p>
+
+      <h2>Third-Party Links</h2>
+      <p>
+        Our website may contain links to third-party sites or services. We are not responsible for their privacy practices.
+        Review the privacy policies of any third-party sites you visit.
+      </p>
+
+      <h2>Changes to This Policy</h2>
+      <p>
+        We may update this Policy from time to time to reflect changes in our practices or legal requirements. We will post
+        the updated version with an effective date. Material changes may be communicated through additional notices.
+      </p>
+
+      <h2>Contact Us</h2>
+      <p>
+        For questions about this Privacy Policy or to exercise your privacy rights, please <a href="contact.html">contact our team</a>.
+      </p>
+
+      <div class="cta-row" style="margin-top:16px;">
+        <a class="btn" href="contact.html">Contact Us About Privacy</a>
+        <a class="btn secondary" href="index.html#privacy">Back to Overview</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:32px; align-items:start;">
+      <div>
+        <h3>IT TechFusion Solutions</h3>
+        <p>Empowering businesses &amp; individuals with cutting-edge IT services and professional trainings.</p>
+        <p>&copy; 2025 IT TechFusion Solutions. All rights reserved.</p>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <ul role="list" style="list-style:none; padding:0; margin:0;">
+          <li><a href="it services.html">Services</a></li>
+          <li><a href="training.html">Trainings</a></li>
+          <li><a href="career.html">Career</a></li>
+          <li><a href="about us.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <!-- UPDATED: Terms now opens terms.html from footer too -->
+          <li><a href="terms.html">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="https://twitter.com" target="_blank" aria-label="X (Twitter)">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1227" width="16" height="16" fill="currentColor"><path d="M713.6 521.7 1160 0H1065.5L667.7 450.9 357.3 0H0l468.3 682.2L0 1226.9h94.5l418.2-481.2 331 481.2H1200L713.6 521.7zM572.5 682.6 514.3 599 130 79h179.7l307.2 431.3 58.2 83.6 414.6 581.5h-179.6L572.5 682.6z"/></svg>
+          </a>
+          <a href="https://youtube.com" target="_blank" aria-label="YouTube">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" width="16" height="16" fill="currentColor"><path d="M549.7 124.1c-6.3-23.7-24.9-42.3-48.6-48.6C465.1 64 288 64 288 64S110.9 64 74.9 75.5c-23.7 6.3-42.3 24.9-48.6 48.6C16 160.1 16 256 16 256s0 95.9-10.3 131.9c6.3 23.7 24.9 42.3 48.6 48.6C110.9 448 288 448 288 448s177.1 0 213.1-11.5c23.7-6.3 42.3-24.9 48.6-48.6C560 351.9 560 256 560 256s0-95.9-10.3-131.9zM232 336V176l142.4 80-142.4 80z"/></svg>
+          </a>
+          <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="7" y1="10" x2="7" y2="17"/><line x1="7" y1="7" x2="7" y2="7"/><path d="M11 17v-4a3 3 0 0 1 6 0v4"/></svg>
+          </a>
+          <a href="https://instagram.com" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          </a>
+          <a href="https://discord.com" target="_blank" aria-label="Discord">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7c2-1 3-1 5-1s3 0 5 1"/><path d="M6 18c0-2 1-4 2-5"/><path d="M18 18c0-2-1-4-2-5"/><circle cx="9.5" cy="12" r="1"/><circle cx="14.5" cy="12" r="1"/><path d="M4 8c0 6 4 9 8 9s8-3 8-9"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Close mobile drawer on click -->
+  <script>
+    document.querySelectorAll('.nav-wrap a').forEach(a=>{
+      a.addEventListener('click',()=> {
+        const t=document.getElementById('nav-toggle');
+        if(t && t.checked) t.checked=false;
+      });
+    });
+  </script>
+
+  <!-- Active underline logic (robust) -->
+  <script>
+    function normPath(p){
+      if(!p) return '/';
+      let x = p.toLowerCase().replace(/\/+$/,'');
+      if (x.endsWith('/index.html')) x = x.slice(0, -('/index.html'.length)) || '/';
+      return x || '/';
+    }
+    function setActiveNav(){
+      const here = new URL(window.location.href);
+      const herePath = normPath(here.pathname);
+      const hereHash = here.hash || '';
+
+      const defaultHashMap = {
+        '/': '#home',
+        '/index.html': '#home',
+        '/privacy.html': '#privacy',
+        '/terms.html': '#terms'
+      };
+
+      document.querySelectorAll('header .nav-wrap a').forEach(link=>{
+        link.classList.remove('active');
+        const u = new URL(link.href, window.location.origin);
+        const linkPath = normPath(u.pathname);
+        const linkHash = u.hash || '';
+
+        const sameFile = linkPath === herePath;
+        const bothNoHash = !linkHash && !hereHash;
+        const bothHome = (linkHash==='#home' || !linkHash) && (hereHash==='#home' || !hereHash);
+        const defaultForPage = !hereHash && linkHash && linkHash === (defaultHashMap[herePath] || '');
+
+        if (sameFile && (bothNoHash || bothHome || (linkHash && linkHash === hereHash) || defaultForPage)) {
+          link.classList.add('active');
+        }
+      });
+    }
+    window.addEventListener('DOMContentLoaded', setActiveNav);
+    window.addEventListener('hashchange', setActiveNav);
+  </script>
+
+  <!-- Simple legacy fallback -->
+  <script>
+    (function () {
+      var here = decodeURIComponent(location.pathname.split('/').pop() || 'index.html').toLowerCase();
+      document.querySelectorAll('.nav-wrap a').forEach(function (a) {
+        var href = a.getAttribute('href') || '';
+        var file = decodeURIComponent(href.split('#')[0] || '').toLowerCase();
+        if (!file) return;
+        if (file === here) a.classList.add('active'); else a.classList.remove('active');
+      });
+    })();
+  </script>
+</body>
+</html>
